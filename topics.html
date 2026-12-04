@@ -931,6 +931,7 @@
     </div>
   </footer>
 
+  <script src="site-i18n.js?v=1"></script>
   <script>
     // Mobile Menu Drawer Toggle
     (function() {
@@ -1298,14 +1299,12 @@
         });
       }
 
-      const langBtn = document.getElementById('topicLangToggle');
-      const mobileLangBtn = document.getElementById('mobileTopicLangToggle');
-      function handleToggleLang() {
-        applyLanguage(currentLang === 'en' ? 'zh' : 'en');
-      }
-      if (langBtn) langBtn.addEventListener('click', handleToggleLang);
-      if (mobileLangBtn) mobileLangBtn.addEventListener('click', handleToggleLang);
-      applyLanguage(currentLang);
+      applyLanguage(window.JeromeI18n ? window.JeromeI18n.getLang() : currentLang);
+      window.addEventListener('jerome:langchange', function(e) {
+        if (e && e.detail && e.detail.lang) {
+          applyLanguage(e.detail.lang);
+        }
+      });
 
       // Quick-jump pill highlighting
       const pills = document.querySelectorAll('.topic-pill[data-target]');

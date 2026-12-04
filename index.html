@@ -1093,10 +1093,10 @@
 
       <!-- Right: Language Switch + Search Box + Mobile Menu Toggle -->
       <div class="nav-right-tools">
-        <a href="index-zh.html" class="nav-lang-btn" title="切换至中文版">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <span>CN</span>
-        </a>
+        <button type="button" class="nav-lang-btn" data-lang-toggle title="Switch language / 切换中英文" aria-label="Switch language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span class="lang-toggle-label">CN</span>
+        </button>
 
         <div class="nav-search-wrap">
           <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1123,10 +1123,10 @@
         </ul>
         <div class="mobile-lang-row">
           <span style="font-size:0.85rem; color:var(--sc-ink-soft);">Language / 语言:</span>
-          <a href="index-zh.html" class="mobile-lang-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path></svg>
-            <span>中文版 (CN)</span>
-          </a>
+          <button type="button" class="mobile-lang-pill" data-lang-toggle style="cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span class="mobile-lang-toggle-label">切换中文 (CN)</span>
+          </button>
         </div>
         <div class="mobile-nav-footer">
           <p class="mobile-nav-tagline">“When you think you can't, UCONN.” — Gianna Bryant</p>
@@ -1662,5 +1662,6 @@
       }
     });
   </script>
+  <script src="site-i18n.js?v=1"></script>
 </body>
 </html>
