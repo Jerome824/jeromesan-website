@@ -622,6 +622,7 @@
     </div>
   </footer>
 
+  <script src="blog-sync.js?v=1"></script>
   <script>
     (function() {
       const toggleBtn = document.getElementById('mobileMenuToggle');
@@ -652,25 +653,22 @@
       }
     })();
 
-    // Auto-sync latest posts from NotionNext lightweight metadata endpoint
+    // Auto-sync latest posts from NotionNext via shared resilient blog-sync runtime
     (function syncLatestNotionPosts() {
       const listEl = document.getElementById('notionDispatchesList');
       const badgeEl = document.getElementById('dispatchesSyncBadge');
-      if (!listEl) return;
+      if (!listEl || !window.JeromeBlogSync) return;
 
-      fetch('https://jerome824.vercel.app/api/posts?limit=6')
-        .then(function(res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function(payload) {
+      window.JeromeBlogSync.fetchPosts({ limit: 6 })
+        .then(function(result) {
+          const payload = result && result.payload;
           if (!payload || !Array.isArray(payload.posts) || payload.posts.length === 0) {
             return;
           }
           const fragment = document.createDocumentFragment();
           payload.posts.forEach(function(post) {
             const card = document.createElement('a');
-            card.href = post.url || 'https://jerome824.vercel.app/';
+            card.href = window.JeromeBlogSync.safePostUrl(post.url);
             card.target = '_blank';
             card.rel = 'noopener noreferrer';
             card.className = 'dispatch-row';
@@ -717,7 +715,8 @@
 
           listEl.replaceChildren(fragment);
           if (badgeEl) {
-            badgeEl.textContent = 'Live Sync · ' + (payload.total || payload.posts.length) + ' Posts';
+            const suffix = result.fromFallback ? ' (Cached)' : '';
+            badgeEl.textContent = 'Live Sync · ' + (payload.total || payload.posts.length) + ' Posts' + suffix;
             badgeEl.style.background = 'rgba(253, 185, 39, 0.22)';
             badgeEl.style.color = '#461D6E';
           }

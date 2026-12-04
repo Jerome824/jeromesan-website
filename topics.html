@@ -931,6 +931,7 @@
     </div>
   </footer>
 
+  <script src="blog-sync.js?v=1"></script>
   <script src="site-i18n.js?v=1"></script>
   <script>
     // Mobile Menu Drawer Toggle
@@ -1385,19 +1386,17 @@
         highlightTarget(window.location.hash.slice(1));
       }
 
-      // Live Sync from NotionNext /api/posts?limit=200
-      fetch('https://jerome824.vercel.app/api/posts?limit=200')
-        .then(function(res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function(payload) {
+      // Live Sync from NotionNext via shared resilient blog-sync runtime
+      if (window.JeromeBlogSync) window.JeromeBlogSync.fetchPosts({ limit: 200 })
+        .then(function(result) {
+          const payload = result && result.payload;
           if (!payload || !Array.isArray(payload.posts) || payload.posts.length === 0) return;
           const allPosts = payload.posts;
 
           const syncBadge = document.getElementById('topicsSyncBadge');
           if (syncBadge) {
-            syncBadge.textContent = 'Live Sync · ' + (payload.total || allPosts.length) + ' Posts';
+            const suffix = result.fromFallback ? ' (Cached)' : '';
+            syncBadge.textContent = 'Live Sync · ' + (payload.total || allPosts.length) + ' Posts' + suffix;
             syncBadge.style.background = 'rgba(253, 185, 39, 0.22)';
           }
 
@@ -1440,7 +1439,7 @@
               if (topPost) {
                 const li = document.createElement('li');
                 const a = document.createElement('a');
-                a.href = topPost.url;
+                a.href = window.JeromeBlogSync.safePostUrl(topPost.url);
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
                 a.className = 'topic-essay-link';
@@ -1459,7 +1458,7 @@
               matched.slice(0, 3).forEach(function(post) {
                 const li = document.createElement('li');
                 const a = document.createElement('a');
-                a.href = post.url || 'https://jerome824.vercel.app/';
+                a.href = window.JeromeBlogSync.safePostUrl(post.url);
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
                 a.className = 'topic-essay-link';
