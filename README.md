@@ -11,7 +11,7 @@ Personal website of **Jeromesan** (INFJ · HSP) — 3rd-year Power Engineering S
 
 ## 🚀 Live Site
 - Portfolio: Deployed on Vercel
-- Notion Notebook: [notionnext-website.vercel.app](https://notionnext-website.vercel.app/)
+- Notion Notebook: [jerome824.vercel.app](https://jerome824.vercel.app/)
 
 ## 📄 License
 © 2026 Jeromesan. All rights reserved.
