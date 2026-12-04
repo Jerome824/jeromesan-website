@@ -1,0 +1,26 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeromesan.vercel.app"
+        }
+      ],
+      "destination": "https://jeromelau.vercel.app/$1",
+      "statusCode": 307
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeromesan-website.vercel.app"
+        }
+      ],
+      "destination": "https://jeromelau.vercel.app/$1",
+      "statusCode": 307
+    }
+  ]
+}
