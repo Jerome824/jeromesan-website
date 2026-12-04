@@ -344,7 +344,10 @@
       <section class="dispatches-block" aria-label="Latest dispatches from Notion">
         <div class="dispatches-header">
           <div>
-            <div class="dispatches-kicker">Dispatches from Notion · Latest Posts</div>
+            <div class="dispatches-kicker">
+              Dispatches from Notion · Latest Posts
+              <span id="dispatchesSyncBadge" style="margin-left: 0.5rem; font-size: 0.66rem; padding: 2px 7px; border-radius: 99px; background: rgba(70, 29, 110, 0.08); color: var(--lakers-purple); vertical-align: middle;">Static Fallback</span>
+            </div>
             <h2 class="dispatches-heading">Direct Links to Published Articles</h2>
           </div>
           <a href="https://jerome824.vercel.app/archive" target="_blank" rel="noopener noreferrer" class="dispatches-all-link">
@@ -352,7 +355,7 @@
           </a>
         </div>
 
-        <div class="dispatches-list">
+        <div class="dispatches-list" id="notionDispatchesList">
           <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/INFJ" target="_blank" rel="noopener noreferrer" class="dispatch-row">
             <div>
               <div class="dispatch-top">
@@ -650,6 +653,81 @@
           }
         });
       }
+    })();
+
+    // Auto-sync latest posts from NotionNext lightweight metadata endpoint
+    (function syncLatestNotionPosts() {
+      const listEl = document.getElementById('notionDispatchesList');
+      const badgeEl = document.getElementById('dispatchesSyncBadge');
+      if (!listEl) return;
+
+      fetch('https://jerome824.vercel.app/api/posts?limit=6')
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(payload) {
+          if (!payload || !Array.isArray(payload.posts) || payload.posts.length === 0) {
+            return;
+          }
+          const fragment = document.createDocumentFragment();
+          payload.posts.forEach(function(post) {
+            const card = document.createElement('a');
+            card.href = post.url || 'https://jerome824.vercel.app/';
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+            card.className = 'dispatch-row';
+
+            const body = document.createElement('div');
+
+            const top = document.createElement('div');
+            top.className = 'dispatch-top';
+
+            const catSpan = document.createElement('span');
+            catSpan.className = 'dispatch-cat';
+            const catParts = [post.categoryEn || 'Essays'];
+            if (post.primaryTagEn) catParts.push(post.primaryTagEn);
+            catSpan.textContent = catParts.join(' · ') + (post.locked ? ' 🔒' : '');
+
+            const dateSpan = document.createElement('span');
+            dateSpan.textContent = post.date || '';
+
+            top.appendChild(catSpan);
+            top.appendChild(dateSpan);
+
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'dispatch-title';
+            titleEl.style.marginTop = '0.5rem';
+            titleEl.textContent = post.title || 'Untitled';
+
+            const summaryEl = document.createElement('p');
+            summaryEl.className = 'dispatch-summary';
+            summaryEl.style.marginTop = '0.45rem';
+            summaryEl.textContent = post.summary || 'Read this dispatch on NotionNext.';
+
+            body.appendChild(top);
+            body.appendChild(titleEl);
+            body.appendChild(summaryEl);
+
+            const cta = document.createElement('span');
+            cta.className = 'dispatch-cta';
+            cta.textContent = 'Read article ↗';
+
+            card.appendChild(body);
+            card.appendChild(cta);
+            fragment.appendChild(card);
+          });
+
+          listEl.replaceChildren(fragment);
+          if (badgeEl) {
+            badgeEl.textContent = 'Live Sync · ' + (payload.total || payload.posts.length) + ' Posts';
+            badgeEl.style.background = 'rgba(253, 185, 39, 0.22)';
+            badgeEl.style.color = '#461D6E';
+          }
+        })
+        .catch(function() {
+          // Keep static fallback markup quietly when offline or unavailable
+        });
     })();
   </script>
 </body>
