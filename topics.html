@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Topics & Insights · Jerome Lau</title>
-  <meta name="description" content="Observations, personal psychology, growth chronicles, cultural dialogues, and reading meditations by Jerome Lau.">
-  
+  <title>Topics &amp; Insights · Jerome Lau</title>
+  <meta name="description" content="Nine personal domains explored by Jerome Lau across writing, research, and daily practice: Books, Travel, Psychology, Thoughts, Music &amp; Sports, Learning, Research, Economy, and Health.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="scrollcraft.css?v=3">
-  
+
   <style>
     :root {
       --sc-canvas: #FAF7F2;
@@ -25,21 +25,30 @@
       --sc-accent: #264639;
       --lakers-purple: #461D6E;
       --lakers-gold: #FDB927;
-      --sc-font-display: "Newsreader", Georgia, serif;
-      --sc-font-text: "Plus Jakarta Sans", sans-serif;
+      --sc-font-display: "Newsreader", "Noto Serif SC", Georgia, serif;
+      --sc-font-text: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
       --sc-font-mono: "JetBrains Mono", monospace;
       --sc-font-sig: "Caveat", cursive;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background-color: var(--sc-canvas); color: var(--sc-ink); font-family: var(--sc-font-text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--sc-canvas);
+      color: var(--sc-ink);
+      font-family: var(--sc-font-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.25rem, 4.5vw, 3.5rem); }
 
     /* Nav Bar */
     .site-nav {
-      position: fixed; top: 0; left: 0; right: 0; height: 74px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.2rem, 3.5vw, 3.5rem); z-index: 900; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      background: rgba(250, 247, 242, 0.90); border-bottom: 1px solid var(--sc-line); gap: 1.5rem;
+      position: fixed; top: 0; left: 0; right: 0; height: 74px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.2rem, 3.5vw, 3.5rem); z-index: 900;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(250, 247, 242, 0.92); border-bottom: 1px solid var(--sc-line); gap: 1.5rem;
     }
     .brand-signature-mark { display: flex; align-items: baseline; gap: 4px; text-decoration: none; color: var(--sc-ink); }
     .sig-script { font-family: var(--sc-font-sig); font-size: 2.15rem; font-weight: 700; line-height: 1; }
@@ -49,329 +58,296 @@
     .nav-link.active, .nav-link:hover { color: var(--sc-ink); }
     .nav-link.active::after, .nav-link:hover::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--lakers-gold); }
     .nav-search-wrap { position: relative; display: flex; align-items: center; }
-    .nav-search-input { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 99px; padding: 7px 14px 7px 34px; font-size: 0.82rem; width: 175px; outline: none; }
-    .nav-search-icon { position: absolute; left: 11px; width: 14px; height: 14px; color: var(--sc-ink-faint); }
-    .nav-cta-btn { font-size: 0.82rem; font-weight: 600; color: var(--lakers-purple); text-decoration: none; padding: 7px 18px; background: rgba(70, 29, 110, 0.06); border: 1px solid rgba(70, 29, 110, 0.2); border-radius: 99px; }
+    .nav-search-input {
+      background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 99px;
+      padding: 7px 14px 7px 34px; font-size: 0.82rem; width: 185px; outline: none; color: var(--sc-ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-search-input:focus { border-color: var(--lakers-purple); box-shadow: 0 0 0 3px rgba(70, 29, 110, 0.08); }
+    .nav-search-icon { position: absolute; left: 11px; width: 14px; height: 14px; color: var(--sc-ink-faint); pointer-events: none; }
 
-    /* Page Header */
-    .page-hero { padding: 150px 0 60px 0; border-bottom: 1px solid var(--sc-line); }
-    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-accent); margin-bottom: 1.2rem; font-weight: 600; }
-    .page-title { font-family: var(--sc-font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.5rem; }
-    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 300; max-width: 780px; line-height: 1.6; }
+    /* Hero */
+    .page-hero { padding: 138px 0 46px 0; border-bottom: 1px solid var(--sc-line); }
+    .hero-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-accent); font-weight: 600; }
+    .sync-status-pill {
+      font-family: var(--sc-font-mono); font-size: 0.7rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 99px;
+      background: rgba(70, 29, 110, 0.08); color: var(--lakers-purple);
+      border: 1px solid rgba(70, 29, 110, 0.18);
+    }
+    .page-title { font-family: var(--sc-font-display); font-size: clamp(2.6rem, 4.8vw, 4rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.2rem; }
+    .page-lead { font-size: clamp(1.06rem, 1.5vw, 1.22rem); color: var(--sc-ink-soft); font-weight: 300; max-width: 820px; line-height: 1.65; }
 
-    /* Topics Grid Layout with Image Cards */
-    .topics-section { padding: clamp(4rem, 7vw, 6rem) 0; }
-    .topic-card-grid { display: grid; grid-template-columns: 1fr; gap: 3.5rem; }
-    
+    /* Controls: 9-Topic Quick-Jump & Filter Bar + Inline Search */
+    .topic-controls-bar {
+      position: sticky; top: 74px; z-index: 400;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sc-line);
+      padding: 0.9rem 0;
+    }
+    .controls-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .topic-jump-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+    .topic-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--sc-font-text); font-size: 0.82rem; font-weight: 600;
+      color: var(--sc-ink-soft); background: var(--sc-surface);
+      border: 1px solid var(--sc-line); border-radius: 99px;
+      padding: 6px 12px; cursor: pointer; text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .topic-pill:hover, .topic-pill.active {
+      color: var(--lakers-purple);
+      border-color: var(--lakers-purple);
+      background: rgba(70, 29, 110, 0.06);
+    }
+    .topic-pill-num { font-family: var(--sc-font-mono); font-size: 0.68rem; color: var(--sc-ink-faint); }
+    .topic-pill-count {
+      font-family: var(--sc-font-mono); font-size: 0.66rem; font-weight: 600;
+      background: var(--sc-surface-alt); color: var(--sc-ink-soft);
+      padding: 1px 6px; border-radius: 99px;
+    }
+    .topic-pill.active .topic-pill-count, .topic-pill:hover .topic-pill-count {
+      background: var(--lakers-purple); color: var(--lakers-gold);
+    }
+
+    .controls-search-meta { display: flex; align-items: center; gap: 10px; }
+    .inline-search-input {
+      display: none;
+      background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 99px;
+      padding: 7px 14px; font-size: 0.82rem; width: 200px; outline: none; color: var(--sc-ink);
+    }
+    .inline-search-input:focus { border-color: var(--lakers-purple); }
+    .search-status-badge {
+      font-family: var(--sc-font-mono); font-size: 0.72rem; color: var(--lakers-purple);
+      display: none; align-items: center; gap: 8px;
+    }
+    .search-reset-btn {
+      background: rgba(70, 29, 110, 0.08); border: none; border-radius: 99px;
+      padding: 3px 9px; font-size: 0.72rem; font-weight: 600; color: var(--lakers-purple); cursor: pointer;
+    }
+    .search-reset-btn:hover { background: var(--lakers-purple); color: var(--lakers-gold); }
+
+    /* Topics 2-Column Editorial Card Grid */
+    .topics-section { padding: clamp(2.8rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem) 0; }
+    .topic-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem;
+      align-items: stretch;
+    }
+
     .topic-rich-card {
       background: var(--sc-surface);
       border: 1px solid var(--sc-line);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      display: grid;
-      grid-template-columns: 420px 1fr;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.02);
-      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.025);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      scroll-margin-top: 155px;
     }
     .topic-rich-card:hover {
       border-color: var(--lakers-purple);
-      box-shadow: 0 12px 36px rgba(70, 29, 110, 0.08);
-      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(70, 29, 110, 0.09);
+      transform: translateY(-3px);
+    }
+    .topic-rich-card.is-targeted {
+      border-color: var(--lakers-gold);
+      box-shadow: 0 0 0 3px rgba(253, 185, 39, 0.28), 0 14px 36px rgba(70, 29, 110, 0.1);
+    }
+    .topic-rich-card.is-hidden { display: none; }
+
+    /* Odd 9th card spans neatly horizontally on desktop when grid is unfiltered */
+    @media (min-width: 901px) {
+      .topic-card-grid:not(.is-filtered) .topic-rich-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 400px 1fr;
+      }
+      .topic-card-grid:not(.is-filtered) .topic-rich-card:last-child:nth-child(odd) .topic-image-col {
+        height: 100%;
+        aspect-ratio: auto;
+        min-height: 300px;
+        border-bottom: none;
+        border-right: 1px solid var(--sc-line);
+      }
     }
 
-    /* Visual Banner Container */
     .topic-image-col {
       background: var(--sc-surface-alt);
       position: relative;
       overflow: hidden;
+      aspect-ratio: 16 / 9;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 1.8rem;
-      border-right: 1px solid var(--sc-line);
-      min-height: 280px;
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--sc-line);
     }
     .topic-card-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; transition: transform 0.5s ease;
     }
-    .topic-rich-card:hover .topic-card-photo {
-      transform: scale(1.05);
-    }
+    .topic-rich-card:hover .topic-card-photo { transform: scale(1.04); }
     .topic-image-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(20, 18, 16, 0.75) 0%, rgba(20, 18, 16, 0.2) 50%, rgba(20, 18, 16, 0.05) 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20, 18, 16, 0.72) 0%, rgba(20, 18, 16, 0.18) 55%, rgba(20, 18, 16, 0.04) 100%);
       pointer-events: none;
     }
+    .topic-image-overlay-row {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
     .topic-image-overlay-badge {
-      position: relative;
-      z-index: 2;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      padding: 7px 13px;
-      border-radius: 6px;
-      font-family: var(--sc-font-mono);
-      font-size: 0.72rem;
-      color: var(--sc-ink);
-      font-weight: 600;
-      align-self: flex-start;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 5px 11px; border-radius: 6px;
+      font-family: var(--sc-font-mono); font-size: 0.72rem;
+      color: var(--sc-ink); font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .topic-card-count-chip {
+      background: rgba(70, 29, 110, 0.88);
+      color: var(--lakers-gold);
+      padding: 4px 10px; border-radius: 99px;
+      font-family: var(--sc-font-mono); font-size: 0.68rem; font-weight: 600;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     }
 
-    /* Content Area */
     .topic-content-col {
-      padding: clamp(2rem, 3.5vw, 3rem);
+      padding: clamp(1.5rem, 2.8vw, 2.2rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      flex: 1;
+      gap: 1.2rem;
     }
-
     .topic-card-kicker {
-      font-family: var(--sc-font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--lakers-purple);
-      font-weight: 600;
-      margin-bottom: 0.8rem;
+      font-family: var(--sc-font-mono); font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 0.45rem;
     }
-
     .topic-card-title {
-      font-family: var(--sc-font-display);
-      font-size: 2rem;
-      font-weight: 500;
-      color: var(--sc-ink);
-      margin-bottom: 1rem;
-      line-height: 1.25;
+      font-family: var(--sc-font-display); font-size: 1.8rem; font-weight: 500;
+      color: var(--sc-ink); margin-bottom: 0.7rem; line-height: 1.2;
     }
-
     .topic-card-summary {
-      font-size: 0.98rem;
-      color: var(--sc-ink-soft);
-      line-height: 1.7;
-      margin-bottom: 1.6rem;
+      font-size: 0.94rem; color: var(--sc-ink-soft); line-height: 1.65; margin-bottom: 1.1rem;
     }
 
-    /* Bulleted Highlights */
     .topic-bullets-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-      background: var(--sc-canvas);
-      padding: 1.2rem 1.4rem;
-      border-radius: 6px;
-      border: 1px solid var(--sc-line);
+      list-style: none; display: flex; flex-direction: column; gap: 0.55rem;
+      margin-bottom: 1.15rem; background: var(--sc-canvas);
+      padding: 0.95rem 1.15rem; border-radius: 8px; border: 1px solid var(--sc-line);
     }
     .topic-bullets-list li {
-      font-size: 0.9rem;
-      color: #383531;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.55;
+      font-size: 0.86rem; color: #383531; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
     }
     .topic-bullets-list li::before {
-      content: "•";
-      color: var(--lakers-purple);
-      font-size: 1.2rem;
-      line-height: 1;
+      content: "•"; color: var(--lakers-purple); font-size: 1.15rem; line-height: 1.1; flex-shrink: 0;
     }
 
-    /* Action Links Bar */
+    /* Matched Essays Mini-List */
+    .topic-essays-box {
+      border-top: 1px dashed var(--sc-line);
+      padding-top: 0.95rem;
+    }
+    .topic-essays-heading {
+      font-family: var(--sc-font-mono); font-size: 0.69rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--sc-ink-faint); font-weight: 600;
+      margin-bottom: 0.55rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .topic-essays-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .topic-essay-link {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      padding: 6px 9px; border-radius: 6px; text-decoration: none;
+      background: rgba(243, 239, 230, 0.55); border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .topic-essay-link:hover {
+      background: var(--sc-surface-alt); border-color: rgba(70, 29, 110, 0.25);
+    }
+    .topic-essay-title {
+      font-size: 0.84rem; font-weight: 500; color: var(--sc-ink);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .topic-essay-link:hover .topic-essay-title { color: var(--lakers-purple); }
+    .topic-essay-date {
+      font-family: var(--sc-font-mono); font-size: 0.7rem; color: var(--sc-ink-faint); flex-shrink: 0;
+    }
+
     .topic-links-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-      padding-top: 1.4rem;
-      border-top: 1px solid var(--sc-line);
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      padding-top: 1rem; border-top: 1px solid var(--sc-line);
     }
     .topic-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--lakers-purple);
-      text-decoration: none;
-      padding: 6px 14px;
-      background: rgba(70, 29, 110, 0.08);
-      border-radius: 99px;
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.83rem; font-weight: 600; color: var(--lakers-purple); text-decoration: none;
+      padding: 6px 14px; background: rgba(70, 29, 110, 0.08);
+      border-radius: 99px; transition: all 0.2s ease;
     }
-    .topic-btn-primary:hover {
-      background: var(--lakers-purple);
-      color: var(--lakers-gold);
-    }
+    .topic-btn-primary:hover { background: var(--lakers-purple); color: var(--lakers-gold); }
     .topic-btn-secondary {
-      font-size: 0.86rem;
-      color: var(--sc-ink-soft);
-      text-decoration: none;
-      font-weight: 500;
+      font-size: 0.83rem; color: var(--sc-ink-soft); text-decoration: none; font-weight: 500;
       transition: color 0.2s ease;
     }
-    .topic-btn-secondary:hover {
-      color: var(--sc-ink);
-      text-decoration: underline;
-    }
+    .topic-btn-secondary:hover { color: var(--sc-ink); text-decoration: underline; }
 
-    /* Mel Robbins Footer */
-    .mel-footer { background: var(--sc-footer-bg); border-top: 1px solid var(--sc-line); padding: 5rem 0 2.5rem 0; }
-    .mel-footer-grid { display: grid; grid-template-columns: 1.6fr 1.2fr 1fr 1fr; gap: clamp(2rem, 4vw, 4.5rem); margin-bottom: 4rem; }
-    .mel-footer-bio { margin-top: 1.2rem; font-size: 0.9rem; color: var(--sc-ink-soft); line-height: 1.65; max-width: 320px; }
-    .mel-social-links { display: flex; gap: 16px; margin-top: 2rem; }
-    .mel-social-icon { color: var(--sc-ink); opacity: 0.75; transition: all 0.2s; }
-    .mel-social-icon:hover { opacity: 1; color: var(--lakers-purple); transform: translateY(-2px); }
-    .mel-footer-col-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 1.4rem; }
-    .mel-footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-    .mel-footer-link { font-size: 0.88rem; color: var(--sc-ink-soft); text-decoration: none; }
-    .mel-footer-link:hover { color: var(--sc-ink); }
-    .mel-footer-bottom-bar { border-top: 1px solid var(--sc-line); padding-top: 2rem; display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--sc-ink-soft); }
-    .mel-footer-legal-links { display: flex; gap: 1.5rem; }
-    .mel-footer-legal-link { color: var(--sc-ink-soft); text-decoration: none; }
-
-    @media (max-width: 900px) {
-      .topic-rich-card { grid-template-columns: 1fr; }
-      .topic-image-col { min-height: 200px; border-right: none; border-bottom: 1px solid var(--sc-line); }
-      .nav-center-menu { display: none; }
-      .mel-footer-grid { grid-template-columns: 1fr 1fr; }
+    /* Search Empty State */
+    .empty-search-state {
+      display: none; text-align: center; padding: 3.5rem 1.5rem;
+      background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 12px; margin-top: 2rem;
     }
-  
-    /* =========================================================================
-       EDITORIAL FOOTER: Brand on Left, 3 Columns on Right
-       ========================================================================= */
+    .empty-search-state h3 { font-family: var(--sc-font-display); font-size: 1.6rem; font-weight: 500; margin-bottom: 0.6rem; }
+    .empty-search-state p { color: var(--sc-ink-soft); font-size: 0.94rem; margin-bottom: 1.2rem; }
+
+    /* Editorial Footer */
     .site-footer {
-      background: var(--sc-footer-bg);
-      border-top: 1px solid var(--sc-line);
-      padding: clamp(4rem, 6vw, 5.5rem) 0 2.5rem 0;
-      color: var(--sc-ink);
+      background: var(--sc-footer-bg); border-top: 1px solid var(--sc-line);
+      padding: clamp(4rem, 6vw, 5.5rem) 0 2.5rem 0; color: var(--sc-ink);
     }
     .footer-main-row {
-      display: grid;
-      grid-template-columns: 1.15fr 1.85fr;
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-      margin-bottom: 3.5rem;
+      display: grid; grid-template-columns: 1.15fr 1.85fr;
+      gap: clamp(2.5rem, 5vw, 5rem); align-items: start; margin-bottom: 3.5rem;
     }
-    .footer-brand-side {
-      max-width: 360px;
-    }
-    .footer-bio {
-      margin-top: 1.2rem;
-      font-size: 0.92rem;
-      color: var(--sc-ink-soft);
-      line-height: 1.65;
-    }
-    .footer-social-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-top: 1.8rem;
-    }
-    .footer-social-btn {
-      color: var(--sc-ink);
-      opacity: 0.75;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .footer-social-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      color: var(--lakers-purple);
-    }
-    .footer-nav-three-cols {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.5rem, 3vw, 2.8rem);
-    }
-    .footer-col-heading {
-      font-family: var(--sc-font-text);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #111827;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.01em;
-    }
-    .footer-col-links {
-      list-style: none !important;
-      list-style-type: none !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-    .footer-col-links li {
-      list-style: none !important;
-      list-style-type: none !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
+    .footer-brand-side { max-width: 360px; }
+    .footer-bio { margin-top: 1.2rem; font-size: 0.92rem; color: var(--sc-ink-soft); line-height: 1.65; }
+    .footer-social-row { display: flex; align-items: center; gap: 16px; margin-top: 1.8rem; }
+    .footer-social-btn { color: var(--sc-ink); opacity: 0.75; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; }
+    .footer-social-btn:hover { opacity: 1; transform: translateY(-2px); color: var(--lakers-purple); }
+    .footer-nav-three-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.8rem); }
+    .footer-col-heading { font-family: var(--sc-font-text); font-size: 1.05rem; font-weight: 700; color: #111827; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    .footer-col-links { list-style: none !important; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 0.85rem; }
+    .footer-col-links li { list-style: none !important; padding: 0 !important; margin: 0 !important; }
     .footer-text-link {
-      font-family: var(--sc-font-text);
-      font-size: 0.95rem;
-      color: #374151;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-color: #D1D5DB;
-      transition: all 0.2s ease;
-      display: inline-block;
+      font-family: var(--sc-font-text); font-size: 0.95rem; color: #374151;
+      text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #D1D5DB;
+      transition: all 0.2s ease; display: inline-block;
     }
-    .footer-text-link:hover {
-      color: #111827;
-      text-decoration-color: #111827;
-    }
+    .footer-text-link:hover { color: #111827; text-decoration-color: #111827; }
     .footer-bottom-strip {
-      border-top: 1px solid var(--sc-line);
-      padding-top: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.82rem;
-      color: var(--sc-ink-soft);
+      border-top: 1px solid var(--sc-line); padding-top: 2rem; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.82rem; color: var(--sc-ink-soft);
     }
-    .footer-legal-menu {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .footer-legal-menu a {
-      color: var(--sc-ink-soft);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .footer-legal-menu a:hover {
-      color: var(--sc-ink);
-      text-decoration: underline;
-    }
+    .footer-legal-menu { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-legal-menu a { color: var(--sc-ink-soft); text-decoration: none; }
+    .footer-legal-menu a:hover { color: var(--sc-ink); text-decoration: underline; }
+
     @media (max-width: 900px) {
-      .footer-main-row {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-      .footer-brand-side {
-        max-width: none;
-      }
+      .nav-center-menu { display: none; }
+      .nav-search-wrap { display: none; }
+      .inline-search-input { display: inline-block; width: 100%; max-width: 260px; }
+      .topic-card-grid { grid-template-columns: 1fr; }
+      .topic-controls-bar { position: static; }
+      .footer-main-row { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-brand-side { max-width: none; }
     }
     @media (max-width: 640px) {
-      .footer-nav-three-cols {
-        grid-template-columns: 1fr;
-        gap: 2.2rem;
-      }
+      .footer-nav-three-cols { grid-template-columns: 1fr; gap: 2.2rem; }
     }
   </style>
 </head>
@@ -386,39 +362,24 @@
       <ul class="nav-center-menu">
         <li><a href="about.html" class="nav-link">About</a></li>
         <li><a href="projects.html" class="nav-link">Projects</a></li>
-        
-        <!-- Topics Dropdown (Image 4 Reference) -->
+
         <li class="nav-item-dropdown">
           <a href="topics.html" class="nav-link active nav-dropdown-trigger">
             <span>Topics</span>
             <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </a>
           <div class="nav-dropdown-menu">
-            <a href="topics.html#topic-01" class="dropdown-item">
-              <span>Observations & Systems</span>
-              <span class="dropdown-item-num">01</span>
-            </a>
-            <a href="topics.html#topic-02" class="dropdown-item">
-              <span>Psychology & Inner Architecture</span>
-              <span class="dropdown-item-num">02</span>
-            </a>
-            <a href="topics.html#topic-03" class="dropdown-item">
-              <span>Personal Growth & Discipline</span>
-              <span class="dropdown-item-num">03</span>
-            </a>
-            <a href="topics.html#topic-04" class="dropdown-item">
-              <span>Contemporary Dialogues</span>
-              <span class="dropdown-item-num">04</span>
-            </a>
-            <a href="topics.html#topic-05" class="dropdown-item">
-              <span>Book Reflections & Margins</span>
-              <span class="dropdown-item-num">05</span>
-            </a>
+            <a href="topics.html#topic-01" class="dropdown-item"><span>Books</span><span class="dropdown-item-num">01</span></a>
+            <a href="topics.html#topic-02" class="dropdown-item"><span>Travel</span><span class="dropdown-item-num">02</span></a>
+            <a href="topics.html#topic-03" class="dropdown-item"><span>Psychology</span><span class="dropdown-item-num">03</span></a>
+            <a href="topics.html#topic-04" class="dropdown-item"><span>Thoughts</span><span class="dropdown-item-num">04</span></a>
+            <a href="topics.html#topic-05" class="dropdown-item"><span>Music &amp; Sports</span><span class="dropdown-item-num">05</span></a>
+            <a href="topics.html#topic-06" class="dropdown-item"><span>Learning</span><span class="dropdown-item-num">06</span></a>
+            <a href="topics.html#topic-07" class="dropdown-item"><span>Research</span><span class="dropdown-item-num">07</span></a>
+            <a href="topics.html#topic-08" class="dropdown-item"><span>Economy</span><span class="dropdown-item-num">08</span></a>
+            <a href="topics.html#topic-09" class="dropdown-item"><span>Health</span><span class="dropdown-item-num">09</span></a>
             <div class="dropdown-divider"></div>
-            <a href="topics.html" class="dropdown-item dropdown-item-all">
-              <span>All Topics</span>
-              <span>→</span>
-            </a>
+            <a href="topics.html" class="dropdown-item dropdown-item-all"><span>All 9 Topics</span><span>→</span></a>
           </div>
         </li>
 
@@ -426,13 +387,13 @@
         <li><a href="contact.html" class="nav-link">Contact</a></li>
       </ul>
       <div class="nav-right-tools">
-        <a href="index-zh.html" class="nav-lang-btn" title="切换至中文版">
+        <button type="button" id="topicLangToggle" class="nav-lang-btn" title="Switch language / 切换中英文" aria-label="Switch language">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <span>CN</span>
-        </a>
+          <span id="topicLangLabel">CN</span>
+        </button>
         <div class="nav-search-wrap">
           <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" class="nav-search-input" placeholder="Search topics...">
+          <input type="text" id="topicSearchInput" class="nav-search-input" placeholder="Search 9 topics...">
         </div>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg class="hamburger-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -452,10 +413,10 @@
         </ul>
         <div class="mobile-lang-row">
           <span style="font-size:0.85rem; color:var(--sc-ink-soft);">Language / 语言:</span>
-          <a href="index-zh.html" class="mobile-lang-pill">
+          <button type="button" id="mobileTopicLangToggle" class="mobile-lang-pill" style="cursor:pointer;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-            <span>中文版 (CN)</span>
-          </a>
+            <span id="mobileTopicLangLabel">切换中文 (CN)</span>
+          </button>
         </div>
         <div class="mobile-nav-footer">
           <p class="mobile-nav-tagline">“When you think you can't, UCONN.” — Gianna Bryant</p>
@@ -467,213 +428,452 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="page-kicker">Reflections & Intellectual Margins</div>
-        <h1 class="page-title">Themes of Thought & Inquiry</h1>
-        <p class="page-lead">
-          A thematic directory of ideas explored through personal writing: systemic observations of the world, psychological self-inquiries (INFJ / HSP), personal growth through discipline, contemporary dialogues, and literature margins.
+        <div class="hero-top-row">
+          <div class="page-kicker" id="heroKicker">Second Brain &amp; Published Essays · 9 Domains</div>
+          <span class="sync-status-pill" id="topicsSyncBadge">Curated Archive · 52 Posts</span>
+        </div>
+        <h1 class="page-title" id="heroTitle">Topics &amp; Insights</h1>
+        <p class="page-lead" id="heroLead">
+          A living index of the nine domains I actually think, read, travel, train, and do research in—grounded in my Second Brain and synced directly with the essays published on my Notion blog.
         </p>
       </div>
     </section>
 
+    <section class="topic-controls-bar" aria-label="Quick topic navigation and filter">
+      <div class="container">
+        <div class="controls-inner">
+          <div class="topic-jump-pills" id="topicJumpBar">
+            <a href="#topic-01" class="topic-pill active" data-target="topic-01"><span class="topic-pill-num">01</span><span class="pill-label">Books</span><span class="topic-pill-count" data-count-for="topic-01">23</span></a>
+            <a href="#topic-02" class="topic-pill" data-target="topic-02"><span class="topic-pill-num">02</span><span class="pill-label">Travel</span><span class="topic-pill-count" data-count-for="topic-02">8</span></a>
+            <a href="#topic-03" class="topic-pill" data-target="topic-03"><span class="topic-pill-num">03</span><span class="pill-label">Psychology</span><span class="topic-pill-count" data-count-for="topic-03">10</span></a>
+            <a href="#topic-04" class="topic-pill" data-target="topic-04"><span class="topic-pill-num">04</span><span class="pill-label">Thoughts</span><span class="topic-pill-count" data-count-for="topic-04">20+</span></a>
+            <a href="#topic-05" class="topic-pill" data-target="topic-05"><span class="topic-pill-num">05</span><span class="pill-label">Music &amp; Sports</span><span class="topic-pill-count" data-count-for="topic-05">7</span></a>
+            <a href="#topic-06" class="topic-pill" data-target="topic-06"><span class="topic-pill-num">06</span><span class="pill-label">Learning</span><span class="topic-pill-count" data-count-for="topic-06">6</span></a>
+            <a href="#topic-07" class="topic-pill" data-target="topic-07"><span class="topic-pill-num">07</span><span class="pill-label">Research</span><span class="topic-pill-count" data-count-for="topic-07">6</span></a>
+            <a href="#topic-08" class="topic-pill" data-target="topic-08"><span class="topic-pill-num">08</span><span class="pill-label">Economy</span><span class="topic-pill-count" data-count-for="topic-08">3</span></a>
+            <a href="#topic-09" class="topic-pill" data-target="topic-09"><span class="topic-pill-num">09</span><span class="pill-label">Health</span><span class="topic-pill-count" data-count-for="topic-09">11</span></a>
+          </div>
+          <div class="controls-search-meta">
+            <input type="text" id="inlineTopicSearchInput" class="inline-search-input" placeholder="Search 9 topics...">
+            <div class="search-status-badge" id="searchStatusBadge">
+              <span id="searchStatusText">Showing 9 / 9</span>
+              <button type="button" id="searchResetBtn" class="search-reset-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="container topics-section">
-      <div class="topic-card-grid">
+      <div class="topic-card-grid" id="topicsGrid">
 
-        <!-- TOPIC 01: Observations & Systems Inquiries (对世界的观察与思考) -->
-        <article id="topic-01" class="topic-rich-card">
+        <!-- TOPIC 01: BOOKS -->
+        <article id="topic-01" class="topic-rich-card" data-topic="books">
           <div class="topic-image-col">
-            <img src="assets/travel-bromo.jpg" alt="Mount Bromo Caldera Landscape" class="topic-card-photo" loading="lazy">
+            <img src="https://jerome824.vercel.app/wechat-assets/365-days-later-leaving-noise-behind/photo_01.jpg" alt="Jerome's 30+ English Reading List Grid in Notion" class="topic-card-photo" loading="lazy">
             <div class="topic-image-scrim"></div>
-            <div class="topic-image-overlay-badge">
-              <span>Worldview · Macroscopic Vantage</span>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">01 · Books &amp; Reading List</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-01">23 posts</span>
             </div>
           </div>
-
           <div class="topic-content-col">
             <div>
-              <div class="topic-card-kicker">Topic 01 · Worldview & Inquiry</div>
-              <h2 class="topic-card-title">Observations & Systems Inquiries</h2>
-              <p class="topic-card-summary">
-                Viewing cities, transit routes, climate boundaries, and socio-technical networks not as isolated events, but as living, interconnected thermodynamic flows. Dispatches from solitary travel and analytical stillness.
+              <div class="topic-card-kicker" data-i18n-kicker="topic-01">01 · Books &amp; Reading List</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-01">Books</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-01">
+                In 2022, I quit halfway through my first English book out of frustration. Starting May 2025, an hour of reading after lunch turned language from a wall into a lens—crossing 30+ English volumes across mindset, craft, finance, and fiction.
               </p>
-
-              <ul class="topic-bullets-list">
-                <li><b>Interconnected Flows:</b> Unpacking how energy grids, logistics, and human incentives converge.</li>
-                <li><b>Travel as Calibration:</b> Field observations from the volcanic expanse of Bromo to the quiet alleys of Nara.</li>
-                <li><b>Signal Over Noise:</b> Filtering out temporary social frenzy in favor of durable structural patterns.</li>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-01">
+                <li><b>Reading as Mental Armor:</b> <i>The Subtle Art</i>, <i>The Let Them Theory</i>, and <i>The Courage to Be Disliked</i> rewired how I handle outside noise.</li>
+                <li><b>Notes With Lived Context:</b> Reviewing <i>Steal Like an Artist</i>, <i>Storytelling with Data</i>, and <i>JOJO Steel Ball Run</i> through lab and life moments.</li>
+                <li><b>From Stall to Habit:</b> Tackling <i>Word Power Made Easy</i> first, then building momentum past 30 English books in one year.</li>
               </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">#看书</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-01">
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/365-days-later-leaving-noise-behind" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">365 Days Later: Leaving the Noise Behind</span><span class="topic-essay-date">2026-05-30</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/steal-like-an-artist" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Book Notes: Steal Like an Artist</span><span class="topic-essay-date">2025-10-12</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E7%94%9F%E6%B4%BB/jojo-steel-ball-run" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Book Notes: JoJo Part 7 — Steel Ball Run</span><span class="topic-essay-date">2025-08-18</span></a></li>
+                </ul>
+              </div>
             </div>
-
             <div class="topic-links-row">
-              <a href="https://jerome824.vercel.app/" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
-                <span>Read Essays on Notion Blog</span>
-                <span>↗</span>
+              <a href="https://jerome824.vercel.app/tag/%E7%9C%8B%E4%B9%A6" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">All Book Notes</span><span>↗</span>
               </a>
-              <a href="blog.html" class="topic-btn-secondary">Browse Curated Notes in Blog</a>
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/subtle-art-not-giving-a-fuck" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">Latest: Subtle Art Notes</a>
             </div>
           </div>
         </article>
 
-        <!-- TOPIC 02: Psychology, Sensitivity & Self-Inquiry (个人心理学剖析与认知分享) -->
-        <article id="topic-02" class="topic-rich-card">
+        <!-- TOPIC 02: TRAVEL -->
+        <article id="topic-02" class="topic-rich-card" data-topic="travel">
           <div class="topic-image-col">
-            <img src="assets/profile-sanzenin.jpg" alt="Sanzen-in Temple Contemplation" class="topic-card-photo" loading="lazy">
+            <img src="https://jerome824.vercel.app/wechat-assets/japan-trip-review-2026/photo_01.jpg" alt="Kyoto Tower photographed during Jerome's 2026 Kansai trip" class="topic-card-photo" loading="lazy">
             <div class="topic-image-scrim"></div>
-            <div class="topic-image-overlay-badge">
-              <span>Psychology · INFJ & High Sensitivity</span>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">02 · Solo Travel &amp; Field Notes</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-02">8 posts</span>
             </div>
           </div>
-
           <div class="topic-content-col">
             <div>
-              <div class="topic-card-kicker">Topic 02 · Cognitive Architecture</div>
-              <h2 class="topic-card-title">Psychology, Sensitivity & Inner Architecture</h2>
-              <p class="topic-card-summary">
-                Honest, deconstructive inquiries into the introverted cognitive landscape: managing environmental sensory saturation, deep processing, preserving energy reserves, and turning high sensitivity into analytical clarity.
+              <div class="topic-card-kicker" data-i18n-kicker="topic-02">02 · Solo Backpacking &amp; Road Notes</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-02">Travel</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-02">
+                My trips across Indonesia, Japan (Tokyo, Saitama, Kyoto, Osaka, Kobe), and Malaysia run like unscripted indie road movies—proving again and again that missed trains and lost cameras often introduce you to the right strangers.
               </p>
-
-              <ul class="topic-bullets-list">
-                <li><b>The HSP Compass:</b> Transforming heightened sensory reception into nuanced systemic insights.</li>
-                <li><b>Recharging & Solitude:</b> The indispensable role of silence and contemplative spaces in mental stamina.</li>
-                <li><b>Empathy with Boundaries:</b> Balancing profound emotional resonance with the intellectual detachment required for engineering.</li>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-02">
+                <li><b>Indonesia Volcanos:</b> Ten days solo from Java to Bali—hiking Mount Bromo &amp; Ijen before dawn and catching waves at Kuta.</li>
+                <li><b>Japan Vol. 1–3:</b> Chasing Linkin Park in Saitama, rushing into a Kyoto IELTS morning, and finding warmth in Osaka alleyways.</li>
+                <li><b>24-Hour Miracles:</b> Strangers from four continents dropping their armor to remind me how wide life really is.</li>
               </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">#旅行</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-02">
+                  <li><a href="https://jerome824.vercel.app/%E7%94%9F%E6%B4%BB/japan-trip-review-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">A Trip Review of Japan 2026</span><span class="topic-essay-date">2026-08-30</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E7%94%9F%E6%B4%BB/letter-2025" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Letter 2025: Opening Up &amp; Traveling Solo</span><span class="topic-essay-date">2025-12-31</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/Indonesia-review" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">印尼之旅 · 10 Days Across Java &amp; Bali 🔒</span><span class="topic-essay-date">2025-07-25</span></a></li>
+                </ul>
+              </div>
             </div>
-
             <div class="topic-links-row">
-              <a href="https://jerome824.vercel.app/" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
-                <span>Read Essays on Notion Blog</span>
-                <span>↗</span>
+              <a href="https://jerome824.vercel.app/tag/%E6%97%85%E8%A1%8C" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Explore Travel Posts</span><span>↗</span>
               </a>
-              <a href="about.html" class="topic-btn-secondary">Explore Personality Profile</a>
+              <a href="https://jerome824.vercel.app/%E7%94%9F%E6%B4%BB/malaysia-notes-2025" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">Notes From Malaysia</a>
             </div>
           </div>
         </article>
 
-        <!-- TOPIC 03: Personal Growth & The Mamba Discipline (个人成长记录与心路历程) -->
-        <article id="topic-03" class="topic-rich-card">
+        <!-- TOPIC 03: PSYCHOLOGY -->
+        <article id="topic-03" class="topic-rich-card" data-topic="psychology">
           <div class="topic-image-col">
-            <img src="assets/kobe-bekobe.jpg" alt="BE KOBE Monument at Twilight" class="topic-card-photo" loading="lazy">
+            <img src="assets/profile-sanzenin.jpg" alt="Sanzen-in Temple Kyoto contemplation garden" class="topic-card-photo" loading="lazy">
             <div class="topic-image-scrim"></div>
-            <div class="topic-image-overlay-badge">
-              <span>Mindset · The Mamba Compass</span>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">03 · INFJ, HSP &amp; Inner Boundaries</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-03">10 posts</span>
             </div>
           </div>
-
           <div class="topic-content-col">
             <div>
-              <div class="topic-card-kicker">Topic 03 · Discipline & Craft</div>
-              <h2 class="topic-card-title">Personal Growth & The Mamba Discipline</h2>
-              <p class="topic-card-summary">
-                Documenting personal milestones, overcoming learning plateaus, reframing mental fatigue, and building unshakeable competence through thousands of unglamorous, deliberate repetitions in silence.
+              <div class="topic-card-kicker" data-i18n-kicker="topic-03">03 · Psychology &amp; Self-Understanding</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-03">Psychology</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-03">
+                Understanding my wiring as a Highly Sensitive (HSP) INFJ living with misophonia. Guided by Philip Zimbardo, Adler, and <i>The Let Them Theory</i>, I examine attachment, shyness, and why wholeness starts when we stop chasing control.
               </p>
-
-              <ul class="topic-bullets-list">
-                <li><b>The 4:00 AM Ethos:</b> Embracing the early, quiet hours as the authentic ground of personal mastery.</li>
-                <li><b>Endurance & Compounding:</b> Cultivating long-term stamina when immediate external validation is absent.</li>
-                <li><b>Intellectual Honesty:</b> Conducting unflinching audits of personal biases, knowledge gaps, and room for evolution.</li>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-03">
+                <li><b>HSP &amp; Misophonia:</b> Naming sensory overload without shaming my nervous system for noticing too much.</li>
+                <li><b>Let Them, Let Me:</b> Dropping the exhausting urge to manage other people's reactions or ration scraps of affection.</li>
+                <li><b>Dr. Zimbardo's Legacy:</b> From reading <i>Shyness</i> to mourning a teacher who showed us both the abyss and the stars.</li>
               </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">Psychology</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-03">
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/INFJ" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Are you an INFJ?</span><span class="topic-essay-date">2026-05-07</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/wholeness-was-always-in-you" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Wholeness Was Always in You</span><span class="topic-essay-date">2026-04-14</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/control-let-them-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Control</span><span class="topic-essay-date">2026-03-22</span></a></li>
+                </ul>
+              </div>
             </div>
-
             <div class="topic-links-row">
-              <a href="https://jerome824.vercel.app/" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
-                <span>Read Essays on Notion Blog</span>
-                <span>↗</span>
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/INFJ" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Read INFJ Essay</span><span>↗</span>
               </a>
-              <a href="index.html#the-creed" class="topic-btn-secondary">Revisit The Mamba Mentality</a>
+              <a href="about.html" class="topic-btn-secondary">About My INFJ / HSP Profile</a>
             </div>
           </div>
         </article>
 
-        <!-- TOPIC 04: Contemporary Dialogues & Cultural Inquiries (对时代与前沿话题的探讨) -->
-        <article id="topic-04" class="topic-rich-card">
+        <!-- TOPIC 04: THOUGHTS -->
+        <article id="topic-04" class="topic-rich-card" data-topic="thoughts">
           <div class="topic-image-col">
-            <img src="assets/hobby-rockbar.jpg" alt="Underground Rock Bar Poster Wall" class="topic-card-photo" loading="lazy">
+            <img src="https://jerome824.vercel.app/wechat-assets/beyond-kpis-of-life-2026/photo_04.jpg" alt="People sharing bread around a sunlit table representing finding supportive soil" class="topic-card-photo" loading="lazy">
             <div class="topic-image-scrim"></div>
-            <div class="topic-image-overlay-badge">
-              <span>Dialogue · Technology & Culture</span>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">04 · Thoughts &amp; Worldview</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-04">46 tagged</span>
             </div>
           </div>
-
           <div class="topic-content-col">
             <div>
-              <div class="topic-card-kicker">Topic 04 · Contemporary Discourse</div>
-              <h2 class="topic-card-title">Contemporary Dialogues & Cultural Inquiries</h2>
-              <p class="topic-card-summary">
-                Critical commentaries on emergent technology shifts, AI ergonomics, spatial video game tactics (Valorant mechanics), athletic footwear innovation, and underground musical expressions.
+              <div class="topic-card-kicker" data-i18n-kicker="topic-04">04 · Personal Essays &amp; Worldview</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-04">Thoughts</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-04">
+                Raw notes written at turning points: tearing up zero-sum life scorecards, expanding my personal compass outside a small office, defending attention from algorithmic scrolling, and choosing to leave environments that erode trust.
               </p>
-
-              <ul class="topic-bullets-list">
-                <li><b>Technological Horizons:</b> Examining how AI systems and automation alter human craft and creative autonomy.</li>
-                <li><b>Tactical Ergonomics:</b> Spatial coordination, utility timing, and decision-making under high-pressure competitive gaming.</li>
-                <li><b>Sonic Catharsis:</b> Underground rock music, vinyl textures, and analog dissonance as antidotes to modern fatigue.</li>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-04">
+                <li><b>Metaphor of the Compass:</b> A grey room is only one tiny sample size—pull the radius wide enough and petty friction disappears.</li>
+                <li><b>Right Soil Matters:</b> Guarded in toxic hierarchy yet fiercely open abroad isn't contradiction; a seed cannot bloom in concrete.</li>
+                <li><b>Signal &amp; Choice:</b> Choosing depth and clarity over idle consumption as a life experiment since May 31, 2025.</li>
               </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">#思考</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-04">
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/beyond-kpis-of-life-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Beyond the KPIs of Life: Finding My Own Soil</span><span class="topic-essay-date">2026-09-17</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/compass-and-the-lab-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">The Compass and the Lab</span><span class="topic-essay-date">2026-05-11</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/choice-2025" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Choice: Finding Your Own Pace and Direction</span><span class="topic-essay-date">2025-06-03</span></a></li>
+                </ul>
+              </div>
             </div>
-
             <div class="topic-links-row">
-              <a href="https://jerome824.vercel.app/" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
-                <span>Read Essays on Notion Blog</span>
-                <span>↗</span>
+              <a href="https://jerome824.vercel.app/tag/%E6%80%9D%E8%80%83" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Browse Reflections</span><span>↗</span>
               </a>
-              <a href="contact.html" class="topic-btn-secondary">Share Perspectives & Contact</a>
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/from-curiosity-to-clarity" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">From Curiosity to Clarity</a>
             </div>
           </div>
         </article>
 
-        <!-- TOPIC 05: Book Reflections & Intellectual Margins (读书体会与思想札记) -->
-        <article id="topic-05" class="topic-rich-card">
+        <!-- TOPIC 05: MUSIC & SPORTS -->
+        <article id="topic-05" class="topic-rich-card" data-topic="music sports basketball linkin park clippers kobe">
           <div class="topic-image-col">
-            <img src="assets/travel-ijen.jpg" alt="Mount Ijen Turquoise Sulfur Crater" class="topic-card-photo" loading="lazy">
+            <img src="assets/hobby-rockbar.jpg" alt="Analog rock bar atmosphere matching Fanny Mae and live music" class="topic-card-photo" loading="lazy">
             <div class="topic-image-scrim"></div>
-            <div class="topic-image-overlay-badge">
-              <span>Literature · Philosophy · Synthesis</span>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">05 · Live Music &amp; Hoops</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-05">7 posts</span>
             </div>
           </div>
-
           <div class="topic-content-col">
             <div>
-              <div class="topic-card-kicker">Topic 05 · Intellectual Margins</div>
-              <h2 class="topic-card-title">Book Reflections & Intellectual Margins</h2>
-              <p class="topic-card-summary">
-                Critical margin notes, concept syntheses, and cross-disciplinary takeaways from foundational texts across philosophy, thermodynamics, psychology, history, and narrative literature.
+              <div class="topic-card-kicker" data-i18n-kicker="topic-05">05 · Soundtracks, Courts &amp; Culture</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-05">Music &amp; Sports</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-05">
+                Linkin Park's music felt like home when nothing else did—taking me to Saitama Super Arena and a 24th birthday at Imagine Dragons. Outside concerts sit a 78-year-old's Osaka rock bar, six years riding with the LA Clippers, Kobe 9 Elite craft, and playoff brackets.
               </p>
-
-              <ul class="topic-bullets-list">
-                <li><b>First-Principles Distillation:</b> Extracting enduring mental models from seminal scientific and philosophical works.</li>
-                <li><b>Cross-Disciplinary Synapses:</b> Mapping physical thermodynamic laws to human decision-making and cognitive stamina.</li>
-                <li><b>Lived Principles:</b> Translating abstract philosophical treatises into daily protocols of action and quiet endurance.</li>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-05">
+                <li><b>Rock Pilgrimages:</b> Honoring Chester's 50th on my 24th birthday, screaming in Saitama, and lingering at Osaka's Fanny Mae.</li>
+                <li><b>Clippers &amp; Kobe Mindset:</b> Six loyal seasons with LA through Game 7 heartbreaks and timeless NBA classics.</li>
+                <li><b>Court &amp; Sneaker Mechanics:</b> High-top carbon shanks, shooting repetition, and staying locked in offline.</li>
               </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">#运动 · Music</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-05">
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/no-24-yesterday-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">It's No. 24 yesterday !</span><span class="topic-essay-date">2026-03-21</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/clippers-out-2025" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Clippers, Out — After Game 7 vs. Denver</span><span class="topic-essay-date">2025-05-04</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E7%94%9F%E6%B4%BB/prepare-japan-linkin-park" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Preparing for Japan — Chasing Linkin Park Live</span><span class="topic-essay-date">2024-12-15</span></a></li>
+                </ul>
+              </div>
             </div>
-
             <div class="topic-links-row">
-              <a href="https://jerome824.vercel.app/" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
-                <span>Read Essays on Notion Blog</span>
-                <span>↗</span>
+              <a href="https://jerome824.vercel.app/tag/%E8%BF%90%E5%8A%A8" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Music &amp; Sports Feed</span><span>↗</span>
               </a>
-              <a href="blog.html" class="topic-btn-secondary">Browse Reading Notes in Blog</a>
+              <a href="index.html#the-creed" class="topic-btn-secondary">Revisit Mamba Creed</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOPIC 06: LEARNING -->
+        <article id="topic-06" class="topic-rich-card" data-topic="learning ielts english writing data">
+          <div class="topic-image-col">
+            <img src="assets/travel-nara.jpg" alt="Quiet stone path in Nara symbolizing steady daily practice" class="topic-card-photo" loading="lazy">
+            <div class="topic-image-scrim"></div>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">06 · Learning Systems &amp; IELTS</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-06">6 posts</span>
+            </div>
+          </div>
+          <div class="topic-content-col">
+            <div>
+              <div class="topic-card-kicker" data-i18n-kicker="topic-06">06 · Habits, English &amp; Craft</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-06">Learning</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-06">
+                Debugging perfectionism and "blank-mind" paralysis through engineering-style systems. After an unexpected Kyoto IELTS attempt, I locked in a "No Bad Draft, No AI" pact and codified Task 2 essays into deterministic causal bridges.
+              </p>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-06">
+                <li><b>"Do It Badly" Pact:</b> Mixing James Clear's 2-Minute Rule with 5-minute ugly drafts before letting AI coach my expressions.</li>
+                <li><b>IELTS Task 2 System:</b> 4-minute P.E.H.E.S. outlining, Tabletop vs. Table-Legs separation, and a 2-minute grammar scan.</li>
+                <li><b>Language Beyond Exams:</b> Rebuilding CET-4/6 foundations and applying <i>Storytelling with Data</i> to clear visual communication.</li>
+              </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">Learning · Work</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-06">
+                  <li><a href="https://jerome824.vercel.app/%E5%B7%A5%E4%BD%9C/ielts-task2-plan-and-structure-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">IELTS Task 2 Mastery: Plan &amp; Structure</span><span class="topic-essay-date">2026-11-13</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%B7%A5%E4%BD%9C/doing-ielts-prep-badly-in-public-2026" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">a Blank Mind: Doing IELTS Prep "Badly"</span><span class="topic-essay-date">2026-10-20</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%B7%A5%E4%BD%9C/storytelling-with-data" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Book Notes: Storytelling with Data</span><span class="topic-essay-date">2025-09-19</span></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="topic-links-row">
+              <a href="https://jerome824.vercel.app/category/%E5%B7%A5%E4%BD%9C" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Explore Learning Notes</span><span>↗</span>
+              </a>
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/cet4-cet6-learning" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">Rethinking CET-4 &amp; CET-6</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOPIC 07: RESEARCH -->
+        <article id="topic-07" class="topic-rich-card" data-topic="research dac ccus lca phd">
+          <div class="topic-image-col">
+            <img src="assets/paper1-method.png" alt="Dynamic Direct Air Capture (SA-TVSA) research methodology diagram" class="topic-card-photo" loading="lazy">
+            <div class="topic-image-scrim"></div>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">07 · CCUS, DAC &amp; LCA Research</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-07">6 items</span>
+            </div>
+          </div>
+          <div class="topic-content-col">
+            <div>
+              <div class="topic-card-kicker" data-i18n-kicker="topic-07">07 · Power Engineering · DAC &amp; E-NETs</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-07">Research</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-07">
+                Investigating solid-sorbent Direct Air Capture (SA-TVSA) under hourly climate dynamics and auditing E-NETs through cradle-to-grave LCA and Emergy. Every Python script and mass balance also fuels my path toward European PhD research.
+              </p>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-07">
+                <li><b>Dynamic DAC &amp; Climate Penalties:</b> Modeling water-CO₂ co-adsorption and heat-pump integration across diverse Chinese climate zones.</li>
+                <li><b>Multi-Scale Sustainability:</b> Evaluating DACCS, BECCS, and Biochar across thermodynamic, emergy, S-LCA, and techno-economic lenses.</li>
+                <li><b>Candid Scholarship:</b> Speaking plainly about peer-review patience, hollow seminars, and applying for PhDs in Europe.</li>
+              </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Papers &amp; Research Dispatches</span>
+                  <span class="essays-tag-hint">#科研 · Projects</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-07">
+                  <li><a href="project-paper-dac-dynamic.html" class="topic-essay-link"><span class="topic-essay-title">[Paper] Dynamic DAC Modeling (SA-TVSA Cycle)</span><span class="topic-essay-date">Paper 01</span></a></li>
+                  <li><a href="project-paper-nets-sustainability.html" class="topic-essay-link"><span class="topic-essay-title">[Paper] Multi-Scale Assessment of E-NETs</span><span class="topic-essay-date">Paper 02</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/Conference_in_CN" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">学术研讨 · Titans and Funnels</span><span class="topic-essay-date">2025-08-15</span></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="topic-links-row">
+              <a href="projects.html" class="topic-btn-primary">
+                <span class="btn-primary-label">Papers &amp; Projects</span><span>→</span>
+              </a>
+              <a href="https://jerome824.vercel.app/tag/%E7%A7%91%E7%A0%94" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">Research Essays on Blog ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOPIC 08: ECONOMY -->
+        <article id="topic-08" class="topic-rich-card" data-topic="economy finance rich dad unfair advantage leverage">
+          <div class="topic-image-col">
+            <img src="https://jerome824.vercel.app/wechat-assets/letter-2025/photo_02.jpg" alt="Reflections on asymmetric paths and navigating financial choices" class="topic-card-photo" loading="lazy">
+            <div class="topic-image-scrim"></div>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">08 · Economy &amp; Leverage</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-08">3 posts</span>
+            </div>
+          </div>
+          <div class="topic-content-col">
+            <div>
+              <div class="topic-card-kicker" data-i18n-kicker="topic-08">08 · Finance, Leverage &amp; Asymmetry</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-08">Economy</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-08">
+                Testing financial books against student-loan reality rather than worshiping slogans: separating true cash-flowing assets from lifestyle traps, mapping my own MILES asymmetries, and working for durable skills over hollow stability.
+              </p>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-08">
+                <li><b>Rich Dad Under Pressure:</b> Reading Kiyosaki while repaying student loans—asking what advice survives outside American tax code.</li>
+                <li><b>Unfair Advantage (MILES):</b> Auditing Money, Intelligence, Location, Education, and Status to build realistic leverage.</li>
+                <li><b>Working to Learn:</b> Weighing PhD tracks alongside international industry opportunities and independent software builds.</li>
+              </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">Economy</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-08">
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/Advantage" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Book Notes: The Unfair Advantage</span><span class="topic-essay-date">2025-07-10</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/Richdad2" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Rich Dad Poor Dad 2</span><span class="topic-essay-date">2025-08-07</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E7%94%9F%E6%B4%BB/Richdad" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Rich Dad</span><span class="topic-essay-date">2025-08-04</span></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="topic-links-row">
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/Richdad2" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Read Rich Dad 2 Critique</span><span>↗</span>
+              </a>
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/Advantage" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">The Unfair Advantage Notes</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOPIC 09: HEALTH (Spans clean full width as final anchor card on desktop) -->
+        <article id="topic-09" class="topic-rich-card" data-topic="health meditation fitness sleep recovery">
+          <div class="topic-image-col">
+            <img src="assets/travel-ijen.jpg" alt="Sunrise climb above Mount Ijen crater lake in East Java" class="topic-card-photo" loading="lazy">
+            <div class="topic-image-scrim"></div>
+            <div class="topic-image-overlay-row">
+              <span class="topic-image-overlay-badge">09 · Health, Meditation &amp; Recovery</span>
+              <span class="topic-card-count-chip" data-chip-for="topic-09">11 posts</span>
+            </div>
+          </div>
+          <div class="topic-content-col">
+            <div>
+              <div class="topic-card-kicker" data-i18n-kicker="topic-09">09 · Mental Stamina &amp; Physical Recovery</div>
+              <h2 class="topic-card-title" data-i18n-title="topic-09">Health</h2>
+              <p class="topic-card-summary" data-i18n-summary="topic-09">
+                It took me two full years to stop treating meditation like emptying my mind—and realize the breath is simply an anchor for coming back. Health here means both physical stamina on trails and giving myself permission to rest without guilt.
+              </p>
+              <ul class="topic-bullets-list" data-i18n-bullets="topic-09">
+                <li><b>Meditation as Anchoring:</b> Training the ability to notice wandering thoughts and return calmly to the body.</li>
+                <li><b>Permission to Be Human:</b> Accepting autumn fatigue, grief, and emotional lows instead of forcing relentless output.</li>
+                <li><b>Movement Base:</b> Keeping nervous energy balanced through basketball sessions, long walks, and alpine volcano ascents.</li>
+              </ul>
+              <div class="topic-essays-box">
+                <div class="topic-essays-heading">
+                  <span class="essays-heading-label">Latest Essays in Notion</span>
+                  <span class="essays-tag-hint">#健康</span>
+                </div>
+                <ul class="topic-essays-list" data-essays-for="topic-09">
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/meditation" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Control What You Can, Let Go of the Rest</span><span class="topic-essay-date">2025-09-01</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/permission-to-be-human-oct-2025" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Permission to Be Human (October 2025)</span><span class="topic-essay-date">2025-10-20</span></a></li>
+                  <li><a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/the-science-of-life" target="_blank" rel="noopener noreferrer" class="topic-essay-link"><span class="topic-essay-title">Book Notes: The Science of Life (生活的科学)</span><span class="topic-essay-date">2023-09-02</span></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="topic-links-row">
+              <a href="https://jerome824.vercel.app/tag/%E5%81%A5%E5%BA%B7" target="_blank" rel="noopener noreferrer" class="topic-btn-primary">
+                <span class="btn-primary-label">Explore Health Posts</span><span>↗</span>
+              </a>
+              <a href="https://jerome824.vercel.app/%E5%BF%83%E6%83%85%E9%9A%8F%E7%AC%94/meditation" target="_blank" rel="noopener noreferrer" class="topic-btn-secondary">Read Meditation Reflection</a>
             </div>
           </div>
         </article>
 
       </div>
+
+      <div class="empty-search-state" id="emptySearchState">
+        <h3 id="emptySearchHeading">No matching topics found</h3>
+        <p id="emptySearchDesc">Try searching for books, travel, INFJ, DAC, Clippers, IELTS, or clear the filter to browse all 9 domains.</p>
+        <button type="button" id="emptyResetBtn" class="topic-btn-primary" style="border:none; cursor:pointer;">Show All 9 Topics</button>
+      </div>
     </div>
   </main>
 
-  <!-- Simplified Editorial Footer (Figure 5 Style) -->
-    <!-- ===================================================================
-       FOOTER: Brand on Left, 3 Columns on Right
-       =================================================================== -->
   <footer class="site-footer">
     <div class="container">
-      
       <div class="footer-main-row">
-        
-        <!-- Left Side: Brand, Bio, Social Icons -->
         <div class="footer-brand-side">
           <a href="index.html" class="brand-signature-mark" title="Jerome Lau Homepage">
             <span class="sig-script">Jerome</span>
             <span class="sig-sans">LAU</span>
           </a>
           <p class="footer-bio">
-            Power engineering student researching Direct Air Capture (DAC) & Life Cycle Assessment (LCA). High sensitivity meets unwavering discipline.
+            Power engineering student researching Direct Air Capture (DAC) &amp; Life Cycle Assessment (LCA). High sensitivity meets unwavering discipline.
           </p>
           <div class="footer-social-row">
             <a href="https://instagram.com/jerome.2077/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg></a>
@@ -685,21 +885,19 @@
           </div>
         </div>
 
-        <!-- Right Side: 3 Columns (Explore, Writing & Notes, Connect) -->
         <div class="footer-nav-three-cols">
-          
           <div>
             <h4 class="footer-col-heading">Explore</h4>
             <ul class="footer-col-links" style="list-style: none !important; padding: 0 !important; margin: 0 !important;">
               <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="about.html" class="footer-text-link">About Jerome Lau</a></li>
-              <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="projects.html" class="footer-text-link">Projects & Papers</a></li>
-              <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="topics.html" class="footer-text-link">Research Domains</a></li>
+              <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="projects.html" class="footer-text-link">Projects &amp; Papers</a></li>
+              <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="topics.html" class="footer-text-link">Topics &amp; Insights</a></li>
               <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="contact.html" class="footer-text-link">Contact</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 class="footer-col-heading">Writing & Notes</h4>
+            <h4 class="footer-col-heading">Writing &amp; Notes</h4>
             <ul class="footer-col-links" style="list-style: none !important; padding: 0 !important; margin: 0 !important;">
               <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="https://jerome824.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-text-link">Live Notion Blog &#x2197;</a></li>
               <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="blog.html" class="footer-text-link">Featured Essays</a></li>
@@ -718,26 +916,21 @@
               <li style="list-style: none !important; margin-bottom: 0.85rem;"><a href="mailto:jerome.lau824@outlook.com" class="footer-text-link">jerome.lau824@outlook.com</a></li>
             </ul>
           </div>
-
         </div>
-
       </div>
 
-      <!-- Bottom Bar -->
       <div class="footer-bottom-strip">
-        <div>
-          © 2026 Jerome Lau. All rights reserved.
-        </div>
+        <div>© 2026 Jerome Lau. All rights reserved.</div>
         <div class="footer-legal-menu">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>
         </div>
       </div>
-
     </div>
   </footer>
 
   <script>
+    // Mobile Menu Drawer Toggle
     (function() {
       const toggleBtn = document.getElementById('mobileMenuToggle');
       const drawer = document.getElementById('mobileNavDrawer');
@@ -748,13 +941,8 @@
           e.stopPropagation();
           const isOpen = drawer.classList.toggle('open');
           toggleBtn.setAttribute('aria-expanded', isOpen);
-          if (isOpen) {
-            hamburger.style.display = 'none';
-            closeIcon.style.display = 'block';
-          } else {
-            hamburger.style.display = 'block';
-            closeIcon.style.display = 'none';
-          }
+          hamburger.style.display = isOpen ? 'none' : 'block';
+          closeIcon.style.display = isOpen ? 'block' : 'none';
         });
         document.addEventListener('click', function(e) {
           if (!drawer.contains(e.target) && !toggleBtn.contains(e.target) && drawer.classList.contains('open')) {
@@ -765,6 +953,533 @@
           }
         });
       }
+    })();
+
+    // Tailored 9-Topic Live Sync, Search Filter & Inline EN/CN Toggle
+    (function initTailoredTopicsPage() {
+      const I18N = {
+        en: {
+          kicker: 'Second Brain & Published Essays · 9 Domains',
+          title: 'Topics & Insights',
+          lead: 'A living index of the nine domains I actually think, read, travel, train, and do research in—grounded in my Second Brain and synced directly with the essays published on my Notion blog.',
+          searchPlaceholder: 'Search 9 topics...',
+          langBtn: 'CN',
+          mobileLangBtn: '切换中文 (CN)',
+          essaysLabel: 'Latest Essays in Notion',
+          researchEssaysLabel: 'Papers & Research Dispatches',
+          emptyHeading: 'No matching topics found',
+          emptyDesc: 'Try searching for books, travel, INFJ, DAC, Clippers, IELTS, or clear the filter to browse all 9 domains.',
+          resetBtn: 'Show All 9 Topics',
+          resetShort: 'Reset',
+          pills: {
+            'topic-01': 'Books', 'topic-02': 'Travel', 'topic-03': 'Psychology',
+            'topic-04': 'Thoughts', 'topic-05': 'Music & Sports', 'topic-06': 'Learning',
+            'topic-07': 'Research', 'topic-08': 'Economy', 'topic-09': 'Health'
+          },
+          topics: {
+            'topic-01': {
+              kicker: '01 · Books & Reading List',
+              title: 'Books',
+              summary: 'In 2022, I quit halfway through my first English book out of frustration. Starting May 2025, an hour of reading after lunch turned language from a wall into a lens—crossing 30+ English volumes across mindset, craft, finance, and fiction.',
+              bullets: [
+                '<b>Reading as Mental Armor:</b> <i>The Subtle Art</i>, <i>The Let Them Theory</i>, and <i>The Courage to Be Disliked</i> rewired how I handle outside noise.',
+                '<b>Notes With Lived Context:</b> Reviewing <i>Steal Like an Artist</i>, <i>Storytelling with Data</i>, and <i>JOJO Steel Ball Run</i> through lab and life moments.',
+                '<b>From Stall to Habit:</b> Tackling <i>Word Power Made Easy</i> first, then building momentum past 30 English books in one year.'
+              ],
+              cta: 'All Book Notes'
+            },
+            'topic-02': {
+              kicker: '02 · Solo Backpacking & Road Notes',
+              title: 'Travel',
+              summary: 'My trips across Indonesia, Japan (Tokyo, Saitama, Kyoto, Osaka, Kobe), and Malaysia run like unscripted indie road movies—proving again and again that missed trains and lost cameras often introduce you to the right strangers.',
+              bullets: [
+                '<b>Indonesia Volcanos:</b> Ten days solo from Java to Bali—hiking Mount Bromo & Ijen before dawn and catching waves at Kuta.',
+                '<b>Japan Vol. 1–3:</b> Chasing Linkin Park in Saitama, rushing into a Kyoto IELTS morning, and finding warmth in Osaka alleyways.',
+                '<b>24-Hour Miracles:</b> Strangers from four continents dropping their armor to remind me how wide life really is.'
+              ],
+              cta: 'Explore Travel Posts'
+            },
+            'topic-03': {
+              kicker: '03 · Psychology & Self-Understanding',
+              title: 'Psychology',
+              summary: 'Understanding my wiring as a Highly Sensitive (HSP) INFJ living with misophonia. Guided by Philip Zimbardo, Adler, and <i>The Let Them Theory</i>, I write to map boundaries without losing warmth.',
+              bullets: [
+                '<b>HSP & Misophonia:</b> Naming sensory overload without shaming my nervous system for noticing too much.',
+                '<b>Let Them, Let Me:</b> Dropping the exhausting urge to manage other people\'s reactions or ration scraps of affection.',
+                '<b>Dr. Zimbardo\'s Legacy:</b> From reading <i>Shyness</i> to mourning a teacher who showed us both the abyss and the stars.'
+              ],
+              cta: 'Read INFJ Essay'
+            },
+            'topic-04': {
+              kicker: '04 · Personal Essays & Worldview',
+              title: 'Thoughts',
+              summary: 'Raw notes written at turning points: tearing up zero-sum life scorecards, expanding my personal compass outside a small office, defending attention from algorithmic scrolling, and choosing to leave environments that erode trust.',
+              bullets: [
+                '<b>Metaphor of the Compass:</b> A grey room is only one tiny sample size—pull the radius wide enough and petty friction disappears.',
+                '<b>Right Soil Matters:</b> Guarded in toxic hierarchy yet fiercely open abroad isn\'t contradiction; a seed cannot bloom in concrete.',
+                '<b>Signal & Choice:</b> Choosing depth and clarity over idle consumption as a life experiment since May 31, 2025.'
+              ],
+              cta: 'Browse Reflections'
+            },
+            'topic-05': {
+              kicker: '05 · Soundtracks, Courts & Culture',
+              title: 'Music & Sports',
+              summary: 'Linkin Park\'s music felt like home when nothing else did—taking me to Saitama Super Arena and a 24th birthday at Imagine Dragons. Outside concerts sit a 78-year-old\'s Osaka rock bar, six years riding with the LA Clippers, Kobe 9 Elite craft, and playoff brackets.',
+              bullets: [
+                '<b>Rock Pilgrimages:</b> Honoring Chester\'s 50th on my 24th birthday, screaming in Saitama, and lingering at Osaka\'s Fanny Mae.',
+                '<b>Clippers & Kobe Mindset:</b> Six loyal seasons with LA through Game 7 heartbreaks and timeless NBA classics.',
+                '<b>Court & Sneaker Mechanics:</b> High-top carbon shanks, shooting repetition, and staying locked in offline.'
+              ],
+              cta: 'Music & Sports Feed'
+            },
+            'topic-06': {
+              kicker: '06 · Habits, English & Craft',
+              title: 'Learning',
+              summary: 'Debugging perfectionism and "blank-mind" paralysis through engineering-style systems. After an unexpected Kyoto IELTS attempt, I locked in a "No Bad Draft, No AI" pact and codified Task 2 essays into deterministic causal bridges.',
+              bullets: [
+                '<b>"Do It Badly" Pact:</b> Mixing James Clear\'s 2-Minute Rule with 5-minute ugly drafts before letting AI coach my expressions.',
+                '<b>IELTS Task 2 System:</b> 4-minute P.E.H.E.S. outlining, Tabletop vs. Table-Legs separation, and a 2-minute grammar scan.',
+                '<b>Language Beyond Exams:</b> Rebuilding CET-4/6 foundations and applying <i>Storytelling with Data</i> to clear visual communication.'
+              ],
+              cta: 'Explore Learning Notes'
+            },
+            'topic-07': {
+              kicker: '07 · Power Engineering · DAC & E-NETs',
+              title: 'Research',
+              summary: 'Investigating solid-sorbent Direct Air Capture (SA-TVSA) under hourly climate dynamics and auditing E-NETs through cradle-to-grave LCA and Emergy. Every Python script and mass balance also fuels my path toward European PhD research.',
+              bullets: [
+                '<b>Dynamic DAC & Climate Penalties:</b> Modeling water-CO₂ co-adsorption and heat-pump integration across diverse Chinese climate zones.',
+                '<b>Multi-Scale Sustainability:</b> Evaluating DACCS, BECCS, and Biochar across thermodynamic, emergy, S-LCA, and techno-economic lenses.',
+                '<b>Candid Scholarship:</b> Speaking plainly about peer-review patience, hollow seminars, and applying for PhDs in Europe.'
+              ],
+              cta: 'Papers & Projects'
+            },
+            'topic-08': {
+              kicker: '08 · Finance, Leverage & Asymmetry',
+              title: 'Economy',
+              summary: 'Testing financial books against student-loan reality rather than worshiping slogans: separating true cash-flowing assets from lifestyle traps, mapping my own MILES asymmetries, and working for durable skills over hollow stability.',
+              bullets: [
+                '<b>Rich Dad Under Pressure:</b> Reading Kiyosaki while repaying student loans—asking what advice survives outside American tax code.',
+                '<b>Unfair Advantage (MILES):</b> Auditing Money, Intelligence, Location, Education, and Status to build realistic leverage.',
+                '<b>Working to Learn:</b> Weighing PhD tracks alongside international industry opportunities and independent software builds.'
+              ],
+              cta: 'Read Rich Dad 2 Critique'
+            },
+            'topic-09': {
+              kicker: '09 · Mental Stamina & Physical Recovery',
+              title: 'Health',
+              summary: 'It took me two full years to stop treating meditation like emptying my mind—and realize the breath is simply an anchor for coming back. Health here means both physical stamina on trails and giving myself permission to rest without guilt.',
+              bullets: [
+                '<b>Meditation as Anchoring:</b> Training the ability to notice wandering thoughts and return calmly to the body.',
+                '<b>Permission to Be Human:</b> Accepting autumn fatigue, grief, and emotional lows instead of forcing relentless output.',
+                '<b>Movement Base:</b> Keeping nervous energy balanced through basketball sessions, long walks, and alpine volcano ascents.'
+              ],
+              cta: 'Explore Health Posts'
+            }
+          }
+        },
+        zh: {
+          kicker: 'Second Brain 与公开发表专栏 · 九大真实领域',
+          title: '主题与洞察',
+          lead: '围绕我真实在阅读、行走、研究与日常践行中的九个核心主题整理而成的索引页面，立足个人 Second Brain 体系，并与我的 Notion 博客实时同步。',
+          searchPlaceholder: '搜索 9 个主题...',
+          langBtn: 'EN',
+          mobileLangBtn: 'Switch to English',
+          essaysLabel: 'Notion 博客匹配文章',
+          researchEssaysLabel: '学术论文与科研随笔',
+          emptyHeading: '未找到匹配的主题',
+          emptyDesc: '可以尝试搜索 Books、Travel、INFJ、DAC、快船、雅思等关键词，或重置显示全部 9 个主题。',
+          resetBtn: '显示全部 9 个主题',
+          resetShort: '重置',
+          pills: {
+            'topic-01': 'Books · 阅读', 'topic-02': 'Travel · 旅行', 'topic-03': 'Psychology · 心理',
+            'topic-04': 'Thoughts · 思考', 'topic-05': 'Music & Sports · 音体', 'topic-06': 'Learning · 学习',
+            'topic-07': 'Research · 科研', 'topic-08': 'Economy · 经济', 'topic-09': 'Health · 健康'
+          },
+          topics: {
+            'topic-01': {
+              kicker: '01 · 英文书单与深度书评',
+              title: 'Books（阅读）',
+              summary: '2022 年第一次啃英文原版书只读到一半就沮丧放弃；2025 年 5 月起每天午饭后读一小时，英语从障碍变成工具，一年内累计读完 30 余本原版书，覆盖心理、表达、财商与漫画。',
+              bullets: [
+                '<b>把阅读当作心理盔甲：</b>《不执着的艺术》《Let Them Theory》《被讨厌的勇气》重塑了我处理外界评价的方式。',
+                '<b>带着真实经历做笔记：</b>把《Steal Like an Artist》《Storytelling with Data》《JOJO 飙马野郎》写进科研与生活反思。',
+                '<b>从词汇卡壳到全年三十本：</b>从《Word Power Made Easy》起步，完成向英文自由阅读的跨越。'
+              ],
+              cta: '浏览全部书评'
+            },
+            'topic-02': {
+              kicker: '02 · 独自背包与路上的奇遇',
+              title: 'Travel（旅行）',
+              summary: '从印尼爪哇巴厘岛、马来西亚到三次赴日穿行京都、大阪、神户与埼玉，每趟独行都像没有剧本的公路片——错过的公交与失而复得的相机，往往引出最真诚的同路人。',
+              bullets: [
+                '<b>印尼火山十日：</b>独自穿行布罗莫与宜珍蓝火，并在库塔的海浪里找回久违的活力。',
+                '<b>三度赴日足迹：</b>埼玉林肯公园现场、深夜赶考京都雅思，以及在大阪街头体验文化冲击与小酒吧的温暖。',
+                '<b>二十四小时的镜子：</b>旅途中短暂相交又各自散去的陌生人，反复把我的生活半径推远。'
+              ],
+              cta: '浏览全部游记'
+            },
+            'topic-03': {
+              kicker: '03 · 高敏感 INFJ 与内在边界',
+              title: 'Psychology（心理学）',
+              summary: '以高敏感（HSP）INFJ 的视角面对恐音症、害羞与完美主义内耗。在津巴多、阿德勒心理学与《Let Them Theory》的启发下，记录如何走出情绪消耗，收回属于自己的内在完整性。',
+              bullets: [
+                '<b>正视 HSP 与恐音症：</b>理解高度敏锐的神经系统，不再拿“太敏感”当成自我苛责的理由。',
+                '<b>Let Them，Let Me：</b>停止耗神去控制他人反应或换取施舍般的情感 crumbs，把主动权拿回自己手里。',
+                '<b>致敬津巴多教授：</b>从研读《不再害羞》到写信悼念那位让我们看见深渊却依然教人仰望星光的学者。'
+              ],
+              cta: '阅读 INFJ 长文'
+            },
+            'topic-04': {
+              kicker: '04 · 拒绝零和评分与个人思辨',
+              title: 'Thoughts（思考）',
+              summary: '写于多个关键转折点的诚实记录：撕掉别人强塞的零和分数表、2025 年 5 月 31 日果断走出消耗人的办公环境、用“圆规的半径”稀释日常灰暗，并寻找更合适自己的海外土壤。',
+              bullets: [
+                '<b>圆规隐喻：</b>沉闷的教研室只是极小的局部样本量，把圆规半径拉到北海与阿尔卑斯，琐碎摩擦自然隐去。',
+                '<b>水泥地长不出种子：</b>在高压层级里习惯退让防备、走出国门却愿意全力连接世界，本就是自洽的生存机制。',
+                '<b>选择与清晰：</b>从信息过载中夺回注意力，把思考沉淀成经得起回看的文字切片。'
+              ],
+              cta: '浏览全部思考'
+            },
+            'topic-05': {
+              kicker: '05 · 摇滚现场、快船与曼巴精神',
+              title: 'Music & Sports（音乐与运动）',
+              summary: 'Linkin Park 与 Chester 的音乐曾是我最暗夜里的栖身之处，带我去到埼玉体育馆与 24 岁生日的 Imagine Dragons 现场；音乐之外，则是大阪 78 岁摇滚酒吧、六年快船球迷岁月与科比战靴的工科美学。',
+              bullets: [
+                '<b>现场摇滚的救赎：</b>在 Chester 50 岁之际庆祝自己 24 岁生日，以及在大阪 Fanny Mae 小酒吧与纯粹热爱重逢。',
+                '<b>六年快船与曼巴执念：</b>陪洛杉矶快船经历抢七起落的真实情绪，与科比“把无光日夜练成确定性”的底色。',
+                '<b>球鞋结构与球场节奏：</b>碳板刚性、球场跑位与电竞博弈，组成科研之外的热血日常。'
+              ],
+              cta: '音乐与运动标签页'
+            },
+            'topic-06': {
+              kicker: '06 · 学习系统与“先做烂”法则',
+              title: 'Learning（学习）',
+              summary: '把学习当作“排除 bug 的工程系统”去对抗完美主义瘫痪。京都雅思失利后，我公开立下“不自己先写烂草稿绝不打开 AI”的习惯契约，并沉淀出 Task 2 五大题型因果桥方法论。',
+              bullets: [
+                '<b>公开习惯契约：</b>用《原子习惯》2 分钟法则与 5 分钟丑陋草稿打破空白页恐惧，拒绝 AI 代写式伪勤奋。',
+                '<b>雅思大作文工业化结构：</b>4 分钟审题框架、桌面与桌腿不剧透原则，以及考前 2 分钟语法防雷清单。',
+                '<b>让语言和图表真正为己所用：</b>超越四六级应试，同时吸收《Storytelling with Data》重构数据表达能力。'
+              ],
+              cta: '查看学习方法文章'
+            },
+            'topic-07': {
+              kicker: '07 · 动力工程、DAC 与碳核算科研',
+              title: 'Research（学术研究）',
+              summary: '研究聚焦热力学与“碳真实性”的交汇处：基于时变气象数据的热泵驱动 SA-TVSA 直接空气捕集（DAC）动态建模，以及负排放技术（E-NETs）的多尺度生命周期、能值与社会可持续评估。',
+              bullets: [
+                '<b>气候驱动的动态 DAC：</b>结合 Python、TRNSYS 与 SimaPro 分析水-碳共吸附惩罚及不同气候区净负碳边界。',
+                '<b>五维多尺度 E-NETs 评估：</b>贯通 DACCS、BECCS 与生物炭的火用效率、生物圈能值与经济/社会可承受性。',
+                '<b>在科研磨砺中面向欧洲读博：</b>把每一行代码与质量衡算变成跳板，冷静记录国内研讨见闻与申请准备。'
+              ],
+              cta: '论文与科研详情页'
+            },
+            'topic-08': {
+              kicker: '08 · 财商实践与个人优势杠杆',
+              title: 'Economy（经济与杠杆）',
+              summary: '不在真空里空谈致富鸡汤，而是在还助学贷款与真实收支环境下校验经典财经书：分辨真正产生现金流的资产，借助 MILES 模型盘点个人筹码，把精力投向长期复利的技能而非虚名。',
+              bullets: [
+                '<b>学生贷款视角下的《富爸爸》：</b>在生活与学费约束下批判性拆解书中适用于当代普通研究生的可迁移原则。',
+                '<b>盘点不公平优势（MILES）：</b>客观看待资金、智识、地域、教育与人脉五维筹码，寻找适合自己的非线性路径。',
+                '<b>为学习工作而非只为安全感：</b>打磨科研建模、编程与英文叙事能力，扩展海外读博与国际化职业双重选择权。'
+              ],
+              cta: '阅读《富爸爸 2》书评'
+            },
+            'topic-09': {
+              kicker: '09 · 冥想锚点、体力续航与休息许可',
+              title: 'Health（身心健康）',
+              summary: '花整整两年我才明白，冥想不是“强迫大脑空白”，而是念头漂走时一次次不带评判地拉回呼吸本身。这里的健康既包含长途徒步与球场体能，也包括允许自己在低谷疲惫时堂堂正正停下来休息。',
+              bullets: [
+                '<b>以呼吸为锚点的日常冥想：</b>训练觉察走神与恢复平静的能力，对抗焦虑内耗带来的能量泄漏。',
+                '<b>允许自己生而为人：</b>接纳十月倦怠、悲伤与情绪波动，不再拿无休止的生产力指标鞭打自己。',
+                '<b>用身体稳住神经：</b>靠火山清晨徒步、街头漫步与篮球流汗维持高强度阅读和科研后的身心平衡。'
+              ],
+              cta: '浏览健康专题文章'
+            }
+          }
+        }
+      };
+
+      const MATCHERS = {
+        'topic-01': function(p) { return (p.tags || []).includes('看书'); },
+        'topic-02': function(p) { return (p.tags || []).includes('旅行'); },
+        'topic-03': function(p) {
+          const text = ((p.slug || '') + ' ' + (p.title || '')).toLowerCase();
+          return ['infj', 'wholeness', 'control', 'shyness', 'highly-sensitive', 'courage-to-be-disliked', 'zimbardo', 'abyss-and-starlight', 'letter-to-dr-z'].some(function(k) { return text.includes(k); });
+        },
+        'topic-04': function(p) {
+          const text = ((p.slug || '') + ' ' + (p.title || '')).toLowerCase();
+          if (['beyond-kpis', 'compass-and-the-lab', 'choice-2025', 'from-curiosity-to-clarity', 'its-cold-as-fk', 'what-is-companion', 'helpless-2024', 'farewell-courage-to-fly'].some(function(k) { return text.includes(k); })) return true;
+          return (p.tags || []).includes('思考') && !(p.tags || []).includes('看书');
+        },
+        'topic-05': function(p) {
+          const text = ((p.slug || '') + ' ' + (p.title || '')).toLowerCase();
+          return (p.tags || []).includes('运动') || ['linkin-park', 'clippers', 'basketball', 'nba', 'no-24-yesterday'].some(function(k) { return text.includes(k); });
+        },
+        'topic-06': function(p) {
+          const text = ((p.slug || '') + ' ' + (p.title || '')).toLowerCase();
+          return ['ielts', 'cet4', 'storytelling-with-data', 'big-city-vs-small-town', 'steal-like-an-artist', 'show-your-work'].some(function(k) { return text.includes(k); });
+        },
+        'topic-07': function(p) { return (p.tags || []).includes('科研'); },
+        'topic-08': function(p) {
+          const text = ((p.slug || '') + ' ' + (p.title || '')).toLowerCase();
+          return (p.tags || []).includes('金钱') || ['richdad', 'advantage', 'economy', 'finance'].some(function(k) { return text.includes(k); });
+        },
+        'topic-09': function(p) {
+          const text = ((p.slug || '') + ' ' + (p.title || '')).toLowerCase();
+          return (p.tags || []).includes('健康') || text.includes('meditation') || text.includes('permission-to-be-human');
+        }
+      };
+
+      let currentLang = 'en';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        const saved = localStorage.getItem('jerome_topics_lang');
+        if (qLang === 'zh' || qLang === 'en') currentLang = qLang;
+        else if (saved === 'zh' || saved === 'en') currentLang = saved;
+      } catch (e) {}
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        try { localStorage.setItem('jerome_topics_lang', lang); } catch (e) {}
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+        const dict = I18N[lang];
+        const setTxt = function(id, val) {
+          const el = document.getElementById(id);
+          if (el && val !== undefined) el.textContent = val;
+        };
+
+        setTxt('heroKicker', dict.kicker);
+        setTxt('heroTitle', dict.title);
+        setTxt('heroLead', dict.lead);
+        setTxt('topicLangLabel', dict.langBtn);
+        setTxt('mobileTopicLangLabel', dict.mobileLangBtn);
+        setTxt('emptySearchHeading', dict.emptyHeading);
+        setTxt('emptySearchDesc', dict.emptyDesc);
+        setTxt('emptyResetBtn', dict.resetBtn);
+        setTxt('searchResetBtn', dict.resetShort);
+
+        const navInput = document.getElementById('topicSearchInput');
+        const inlineInput = document.getElementById('inlineTopicSearchInput');
+        if (navInput) navInput.placeholder = dict.searchPlaceholder;
+        if (inlineInput) inlineInput.placeholder = dict.searchPlaceholder;
+
+        document.querySelectorAll('.topic-pill[data-target]').forEach(function(pill) {
+          const tid = pill.getAttribute('data-target');
+          const lbl = pill.querySelector('.pill-label');
+          if (lbl && dict.pills[tid]) lbl.textContent = dict.pills[tid];
+        });
+
+        Object.keys(dict.topics).forEach(function(tid) {
+          const data = dict.topics[tid];
+          const card = document.getElementById(tid);
+          if (!card) return;
+          const kEl = card.querySelector('[data-i18n-kicker]');
+          const tEl = card.querySelector('[data-i18n-title]');
+          const sEl = card.querySelector('[data-i18n-summary]');
+          const bEl = card.querySelector('[data-i18n-bullets]');
+          const ctaEl = card.querySelector('.btn-primary-label');
+          const essayHeadEl = card.querySelector('.essays-heading-label');
+
+          if (kEl) kEl.textContent = data.kicker;
+          if (tEl) tEl.textContent = data.title;
+          if (sEl) sEl.textContent = data.summary;
+          if (bEl && Array.isArray(data.bullets)) {
+            bEl.innerHTML = data.bullets.map(function(item) { return '<li>' + item + '</li>'; }).join('');
+          }
+          if (ctaEl) ctaEl.textContent = data.cta;
+          if (essayHeadEl) {
+            essayHeadEl.textContent = tid === 'topic-07' ? dict.researchEssaysLabel : dict.essaysLabel;
+          }
+        });
+      }
+
+      const langBtn = document.getElementById('topicLangToggle');
+      const mobileLangBtn = document.getElementById('mobileTopicLangToggle');
+      function handleToggleLang() {
+        applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+      }
+      if (langBtn) langBtn.addEventListener('click', handleToggleLang);
+      if (mobileLangBtn) mobileLangBtn.addEventListener('click', handleToggleLang);
+      applyLanguage(currentLang);
+
+      // Quick-jump pill highlighting
+      const pills = document.querySelectorAll('.topic-pill[data-target]');
+      function highlightTarget(tid) {
+        pills.forEach(function(p) {
+          p.classList.toggle('active', p.getAttribute('data-target') === tid);
+        });
+        document.querySelectorAll('.topic-rich-card').forEach(function(c) {
+          c.classList.remove('is-targeted');
+        });
+        const card = document.getElementById(tid);
+        if (card) {
+          card.classList.add('is-targeted');
+          setTimeout(function() { card.classList.remove('is-targeted'); }, 1800);
+        }
+      }
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          const tid = pill.getAttribute('data-target');
+          resetFilter();
+          highlightTarget(tid);
+        });
+      });
+
+      // Live search across 9 topic cards
+      const navInput = document.getElementById('topicSearchInput');
+      const inlineInput = document.getElementById('inlineTopicSearchInput');
+      const grid = document.getElementById('topicsGrid');
+      const cards = Array.from(document.querySelectorAll('.topic-rich-card'));
+      const statusBadge = document.getElementById('searchStatusBadge');
+      const statusText = document.getElementById('searchStatusText');
+      const emptyState = document.getElementById('emptySearchState');
+      const resetBtn = document.getElementById('searchResetBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+      function filterTopics(query) {
+        const q = String(query || '').trim().toLowerCase();
+        if (navInput && navInput.value !== query) navInput.value = query;
+        if (inlineInput && inlineInput.value !== query) inlineInput.value = query;
+
+        let visible = 0;
+        cards.forEach(function(card) {
+          if (!q) {
+            card.classList.remove('is-hidden');
+            visible += 1;
+            return;
+          }
+          const haystack = (
+            card.textContent + ' ' +
+            (card.getAttribute('data-topic') || '')
+          ).toLowerCase();
+          const hit = haystack.includes(q);
+          card.classList.toggle('is-hidden', !hit);
+          if (hit) visible += 1;
+        });
+
+        grid.classList.toggle('is-filtered', Boolean(q));
+        if (statusBadge && statusText) {
+          statusBadge.style.display = q ? 'inline-flex' : 'none';
+          statusText.textContent = (currentLang === 'zh' ? '匹配 ' : 'Showing ') + visible + ' / ' + cards.length;
+        }
+        if (emptyState) {
+          emptyState.style.display = visible === 0 ? 'block' : 'none';
+        }
+      }
+
+      function resetFilter() {
+        filterTopics('');
+      }
+
+      if (navInput) navInput.addEventListener('input', function(e) { filterTopics(e.target.value); });
+      if (inlineInput) inlineInput.addEventListener('input', function(e) { filterTopics(e.target.value); });
+      if (resetBtn) resetBtn.addEventListener('click', resetFilter);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilter);
+
+      // Highlight hash target on load
+      if (window.location.hash && window.location.hash.startsWith('#topic-')) {
+        highlightTarget(window.location.hash.slice(1));
+      }
+
+      // Live Sync from NotionNext /api/posts?limit=200
+      fetch('https://jerome824.vercel.app/api/posts?limit=200')
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(payload) {
+          if (!payload || !Array.isArray(payload.posts) || payload.posts.length === 0) return;
+          const allPosts = payload.posts;
+
+          const syncBadge = document.getElementById('topicsSyncBadge');
+          if (syncBadge) {
+            syncBadge.textContent = 'Live Sync · ' + (payload.total || allPosts.length) + ' Posts';
+            syncBadge.style.background = 'rgba(253, 185, 39, 0.22)';
+          }
+
+          Object.keys(MATCHERS).forEach(function(tid) {
+            const matched = allPosts.filter(MATCHERS[tid]);
+            const pillCountEl = document.querySelector('[data-count-for="' + tid + '"]');
+            const chipCountEl = document.querySelector('[data-chip-for="' + tid + '"]');
+            const countNum = tid === 'topic-07' ? matched.length + 2 : matched.length;
+            if (pillCountEl) pillCountEl.textContent = String(countNum);
+            if (chipCountEl) {
+              chipCountEl.textContent = countNum + (tid === 'topic-07' ? ' items' : ' posts');
+            }
+
+            const listEl = document.querySelector('[data-essays-for="' + tid + '"]');
+            if (!listEl || matched.length === 0) return;
+
+            const fragment = document.createDocumentFragment();
+            if (tid === 'topic-07') {
+              // Keep 2 flagship paper showcases at top of Research + top matching Notion research dispatch
+              [
+                { href: 'project-paper-dac-dynamic.html', title: '[Paper] Dynamic DAC Modeling (SA-TVSA Cycle)', date: 'Paper 01', external: false },
+                { href: 'project-paper-nets-sustainability.html', title: '[Paper] Multi-Scale Assessment of E-NETs', date: 'Paper 02', external: false }
+              ].forEach(function(item) {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = item.href;
+                a.className = 'topic-essay-link';
+                const t = document.createElement('span');
+                t.className = 'topic-essay-title';
+                t.textContent = item.title;
+                const d = document.createElement('span');
+                d.className = 'topic-essay-date';
+                d.textContent = item.date;
+                a.appendChild(t);
+                a.appendChild(d);
+                li.appendChild(a);
+                fragment.appendChild(li);
+              });
+              const topPost = matched[0];
+              if (topPost) {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = topPost.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'topic-essay-link';
+                const t = document.createElement('span');
+                t.className = 'topic-essay-title';
+                t.textContent = topPost.title + (topPost.locked ? ' 🔒' : '');
+                const d = document.createElement('span');
+                d.className = 'topic-essay-date';
+                d.textContent = topPost.date || '';
+                a.appendChild(t);
+                a.appendChild(d);
+                li.appendChild(a);
+                fragment.appendChild(li);
+              }
+            } else {
+              matched.slice(0, 3).forEach(function(post) {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = post.url || 'https://jerome824.vercel.app/';
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'topic-essay-link';
+                const t = document.createElement('span');
+                t.className = 'topic-essay-title';
+                t.textContent = (post.title || 'Untitled') + (post.locked ? ' 🔒' : '');
+                const d = document.createElement('span');
+                d.className = 'topic-essay-date';
+                d.textContent = post.date || '';
+                a.appendChild(t);
+                a.appendChild(d);
+                li.appendChild(a);
+                fragment.appendChild(li);
+              });
+            }
+            listEl.replaceChildren(fragment);
+          });
+        })
+        .catch(function() {
+          // Retain curated static fallbacks quietly if feed is unreachable
+        });
     })();
   </script>
 </body>

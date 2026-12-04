@@ -835,8 +835,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   background: var(--sc-surface, #FFFFFF);
   border: 1px solid var(--sc-line, #E6E1D5);
   border-radius: 12px;
-  padding: 8px 6px;
-  min-width: 260px;
+  padding: 6px;
+  min-width: 240px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
   opacity: 0;
   visibility: hidden;
@@ -867,10 +869,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 14px;
+  padding: 7px 12px;
   border-radius: 8px;
   font-family: var(--sc-font-text, sans-serif);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--sc-ink, #1B1917);
   text-decoration: none;
