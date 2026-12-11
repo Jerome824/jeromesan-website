@@ -32,8 +32,9 @@
     .prose h2:first-of-type { margin-top: 0; }
     .prose p { font-size: 1.05rem; color: var(--sc-ink); margin-bottom: 1.4rem; line-height: 1.62; }
 
-    /* Skill blocks */
-    .skills-category-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 1.6rem; margin-bottom: 1.4rem; }
+    /* Skill blocks (2x2 Grid) */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .skills-category-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: var(--sc-shadow-xs); }
     .skills-cat-title { font-family: var(--sc-font-mono); font-size: var(--sc-t-micro); text-transform: uppercase; letter-spacing: var(--sc-track-caps); color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 0.6rem; }
     .skills-cat-items { font-size: var(--sc-t-body); color: var(--sc-ink); font-weight: 500; line-height: var(--sc-lead-body); }
 
@@ -322,6 +323,7 @@
       .hobby-vcard { flex: 0 0 clamp(275px, 46%, 330px); }
     }
     @media (max-width: 580px) {
+      .skills-grid { grid-template-columns: 1fr; }
       .hobby-vcard { flex: 0 0 clamp(265px, 84%, 320px); }
       .hobby-vcard-media { height: 185px; }
     }
@@ -452,24 +454,26 @@
             The software suites, programming languages, and engineering tools I leverage daily for modeling, simulation, and life-cycle verification:
           </p>
 
-          <div class="skills-category-card">
-            <div class="skills-cat-title">Carbon Auditing & System Modeling</div>
-            <div class="skills-cat-items">SimaPro · OpenLCA · e-Footprint</div>
-          </div>
+          <div class="skills-grid">
+            <div class="skills-category-card">
+              <div class="skills-cat-title">Carbon Auditing & System Modeling</div>
+              <div class="skills-cat-items">SimaPro · OpenLCA · e-Footprint</div>
+            </div>
 
-          <div class="skills-category-card">
-            <div class="skills-cat-title">Programming & Data Visualization</div>
-            <div class="skills-cat-items">Python · MATLAB · QGIS</div>
-          </div>
+            <div class="skills-category-card">
+              <div class="skills-cat-title">Programming & Data Visualization</div>
+              <div class="skills-cat-items">Python · MATLAB · QGIS</div>
+            </div>
 
-          <div class="skills-category-card">
-            <div class="skills-cat-title">Engineering & General IT</div>
-            <div class="skills-cat-items">TRNSYS · Autodesk CAD · Creo · Origin · Microsoft Office</div>
-          </div>
+            <div class="skills-category-card">
+              <div class="skills-cat-title">Engineering & General IT</div>
+              <div class="skills-cat-items">TRNSYS · Autodesk CAD · Creo · Origin · Microsoft Office</div>
+            </div>
 
-          <div class="skills-category-card">
-            <div class="skills-cat-title">Languages</div>
-            <div class="skills-cat-items">Mandarin (Native) · English (IELTS: 6.0)</div>
+            <div class="skills-category-card">
+              <div class="skills-cat-title">Languages</div>
+              <div class="skills-cat-items">Mandarin (Native) · English (IELTS: 6.0)</div>
+            </div>
           </div>
 
         </article>
