@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t-b1">
+  <title id="t-b1">Branch 1: Shared-Spine JL</title>
+  
+  
+  <path fill="#111111" d="M 151.5 44 L 181.4 74 L 151.4 186 H 231.1 L 222 220 H 92 A 66 66 0 0 1 26 154 H 62 A 30 30 0 0 0 122 154 Z"/>
+  <polygon fill="#111111" points="206,26 228,48 206,70 184,48"/>
+  <circle cx="92" cy="130" r="17" fill="#111111"/>
+  
+</svg>

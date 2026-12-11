@@ -76,7 +76,8 @@
   --sc-font-display: "Newsreader", "Noto Serif SC", Georgia, serif;
   --sc-font-text: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --sc-font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --sc-font-sig: "Caveat", cursive;
+  --sc-font-sig: "Permanent Marker", cursive;
+  --sc-font-brand-sub: "Oswald", "Plus Jakarta Sans", sans-serif;
 
   /* Modular Type Scale, Tracking & Leading (Body >= 16px) */
   --sc-t-micro: 0.75rem;
@@ -222,9 +223,9 @@ table, .tabular-nums {
 }
 
 .brand-signature-mark {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   text-decoration: none;
   color: var(--sc-ink);
   transition: opacity 0.2s ease, transform 0.16s var(--sc-ease-editorial);
@@ -232,30 +233,43 @@ table, .tabular-nums {
 }
 
 .brand-signature-mark:hover {
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 .brand-signature-mark:active {
   transform: scale(0.98);
 }
 
+.brand-mini-mark {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-signature-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
 .sig-script {
   font-family: var(--sc-font-sig);
-  font-size: 2.15rem;
-  font-weight: 700;
+  font-size: 1.52rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   line-height: 1;
   color: var(--sc-ink);
 }
 
 .sig-sans {
-  font-family: var(--sc-font-text);
-  font-size: 0.82rem;
+  font-family: var(--sc-font-brand-sub);
+  font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--sc-ink);
+  letter-spacing: 0.18em;
+  color: var(--purple-700);
   text-transform: uppercase;
-  position: relative;
-  top: -2px;
+  line-height: 1;
 }
 
 .nav-center-menu {
