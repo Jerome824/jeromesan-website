@@ -78,6 +78,21 @@
   --sc-font-mono: "JetBrains Mono", ui-monospace, monospace;
   --sc-font-sig: "Caveat", cursive;
 
+  /* Modular Type Scale, Tracking & Leading (Body >= 16px) */
+  --sc-t-micro: 0.75rem;
+  --sc-t-sm: 0.875rem;
+  --sc-t-body: 1rem;
+  --sc-t-lead: clamp(1.125rem, 1.5vw, 1.3rem);
+  --sc-t-h3: clamp(1.35rem, 2vw, 1.65rem);
+  --sc-t-h2: clamp(2rem, 3.2vw, 2.5rem);
+  --sc-t-display: clamp(2.6rem, 4.8vw, 4rem);
+  --sc-track-display: -0.025em;
+  --sc-track-heading: -0.015em;
+  --sc-track-caps: 0.10em;
+  --sc-lead-display: 1.12;
+  --sc-lead-heading: 1.24;
+  --sc-lead-body: 1.6;
+
   /* Layout & Motion Tokens */
   --sc-nav-height: 74px;
   --sc-ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
@@ -120,6 +135,34 @@ body {
 h1, h2, h3, .page-title, .card-title, .blog-card-title, .dispatch-title, .topic-card-title {
   text-wrap: balance;
   font-optical-sizing: auto;
+}
+
+h1, .page-title, .hero-title {
+  letter-spacing: var(--sc-track-display);
+  line-height: var(--sc-lead-display);
+}
+
+h2, h3, .card-title, .blog-card-title, .dispatch-title, .topic-card-title, .interests-title {
+  letter-spacing: var(--sc-track-heading);
+  line-height: var(--sc-lead-heading);
+}
+
+.page-kicker,
+.editorial-kicker,
+.interests-kicker,
+.skills-cat-title,
+.sidebar-title,
+.dispatches-kicker,
+.blog-category-tag,
+.section-divider-label,
+.topic-card-kicker,
+.topic-essays-heading,
+.channels-kicker,
+.section-kicker,
+.telemetry-title {
+  font-size: var(--sc-t-micro);
+  letter-spacing: var(--sc-track-caps);
+  text-transform: uppercase;
 }
 
 p, li, .page-lead, .hero-lead {
