@@ -121,8 +121,9 @@
       gap: 22px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-padding-left: 0;
       scroll-behavior: smooth;
-      padding: 6px 2px 16px 2px;
+      padding: 6px 0 16px 0;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -802,10 +803,10 @@
         function syncCarouselUI() {
           rafPending = false;
           const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-          const current = track.scrollLeft;
+          const current = track.scrollLeft <= 6 ? 0 : track.scrollLeft;
 
-          prevBtn.disabled = current <= 2;
-          nextBtn.disabled = current >= maxScroll - 2 || maxScroll <= 0;
+          prevBtn.disabled = current <= 6;
+          nextBtn.disabled = current >= maxScroll - 6 || maxScroll <= 0;
 
           if (maxScroll <= 0) {
             scrollThumb.style.width = '100%';
