@@ -610,7 +610,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   font-family: var(--sc-font-text, sans-serif);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--sc-ink, #1B1917);
   margin-bottom: 1.25rem;
   letter-spacing: -0.01em;
 }
@@ -635,17 +635,17 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 .footer-text-link {
   font-family: var(--sc-font-text, sans-serif);
   font-size: 0.95rem;
-  color: #374151;
+  color: var(--sc-ink-soft, #635F56);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: #D1D5DB;
+  text-decoration-color: var(--sc-line, #E6E1D5);
   transition: all 0.2s ease;
   display: inline-block;
 }
 
 .footer-text-link:hover {
-  color: #111827;
-  text-decoration-color: #111827;
+  color: var(--lakers-purple, #461D6E);
+  text-decoration-color: var(--lakers-purple, #461D6E);
 }
 
 .footer-bottom-strip {
@@ -883,7 +883,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 .dropdown-item-num {
   font-family: var(--sc-font-mono, monospace);
   font-size: 0.72rem;
-  color: var(--sc-ink-faint, #989284);
+  color: var(--sc-ink-muted, #726C62);
 }
 
 .dropdown-item:hover {
@@ -921,7 +921,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   font-family: var(--sc-font-text, sans-serif);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--sc-ink-soft, #57534E);
+  color: var(--sc-ink-soft, #635F56);
   text-decoration: none;
   padding: 6px 12px;
   border: 1px solid var(--sc-line, #E6E1D5);
