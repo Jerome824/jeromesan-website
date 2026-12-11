@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="scrollcraft.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=2">
   
   <style>
     /* Breadcrumbs */
@@ -57,12 +57,12 @@
       margin-bottom: 1.4rem;
     }
     .badge-journal {
-      background: rgba(70, 29, 110, 0.08);
-      color: var(--lakers-purple);
-      border: 1px solid rgba(70, 29, 110, 0.2);
+      background: var(--sc-surface-alt);
+      color: var(--sc-ink-soft);
+      border: 1px solid var(--sc-line);
       font-family: var(--sc-font-mono);
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 12px;
       border-radius: 99px;
       letter-spacing: 0.06em;
@@ -104,7 +104,7 @@
       border-radius: 12px;
       padding: 1.5rem 1.8rem;
       margin-bottom: 2.5rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      box-shadow: var(--sc-shadow-sm);
     }
     .authors-list {
       font-size: 1.02rem;
@@ -144,7 +144,7 @@
       border: 1px solid var(--sc-line);
       border-radius: 14px;
       padding: 2rem 2.2rem;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+      box-shadow: var(--sc-shadow-sm);
       display: flex;
       flex-direction: column;
     }
@@ -159,16 +159,16 @@
     .abstract-tag {
       font-family: var(--sc-font-mono);
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--lakers-purple);
+      color: var(--sc-ink-muted);
     }
     .abstract-body {
       font-size: 0.95rem;
       line-height: 1.8;
       color: var(--sc-ink);
-      text-align: justify;
+      text-align: left;
       flex-grow: 1;
     }
     .keywords-row {
@@ -194,8 +194,8 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--lakers-purple);
-      font-weight: 700;
+      color: var(--sc-ink-muted);
+      font-weight: 600;
     }
     .section-heading {
       font-family: var(--sc-font-display);
@@ -210,7 +210,7 @@
       border: 1px solid var(--sc-line);
       border-radius: 16px;
       padding: clamp(1.5rem, 3vw, 2.5rem);
-      box-shadow: 0 12px 36px rgba(0,0,0,0.03);
+      box-shadow: var(--sc-shadow-sm);
       margin-bottom: 2.5rem;
     }
     .figure-image-wrap {
@@ -264,8 +264,8 @@
     .step-num {
       font-family: var(--sc-font-mono);
       font-size: 0.72rem;
-      color: var(--lakers-purple);
-      font-weight: 700;
+      color: var(--sc-ink-muted);
+      font-weight: 600;
       margin-bottom: 4px;
     }
     .step-title {
@@ -327,9 +327,9 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--lakers-purple);
+      color: var(--sc-ink-muted);
       margin-bottom: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
     }
     .citation-box {
       font-family: var(--sc-font-mono);

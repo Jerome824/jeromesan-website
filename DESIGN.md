@@ -1,21 +1,21 @@
 ---
 version: alpha
 name: Jerome Lau Editorial System
-description: Warm editorial monograph meets Lakers purple-and-gold discipline — shared visual identity for Jerome Lau's personal portfolio (jeromelau.vercel.app) and NotionNext blog (JeromeBlog / jerome824.vercel.app).
+description: Warm editorial monograph meets Lakers purple-and-gold discipline (60-30-10 ratio, Purple 50–950 scale, 5-state interactions, and tabular/balanced typography) — shared visual identity for Jerome Lau's personal portfolio (jeromelau.vercel.app) and NotionNext blog (JeromeBlog / jerome824.vercel.app).
 ---
 
 ## Overview
 
 A warm, tactile **Editorial Monograph** paired with **Mamba Discipline** — an academic researcher's printed notebook meets a Lakers-inspired signature accent system. The audience is fellow researchers, thoughtful readers, and collaborators arriving at either the portfolio (`jeromelau.vercel.app`) or the long-form blog (`jerome824.vercel.app`).
 
-The design rejects cold `#FFFFFF` SaaS templates, neon dark-mode defaults, and generic gradient cards. Instead, every page sits on warm archival paper (`#FAF7F2`), speaks in `Newsreader` serif headlines and `Plus Jakarta Sans` prose (with `Noto Serif SC` / `Noto Sans SC` for Simplified Chinese), and uses Lakers Purple (`#461D6E`) and Gold (`#FDB927`) with strict restraint: purple carries primary interactive commitment, while gold acts as a razor-thin indicator or high-contrast badge against deep purple—never as low-contrast body text on light paper.
+The design rejects cold `#FFFFFF` SaaS templates, neon dark-mode defaults, and generic gradient cards. Instead, it follows a disciplined **60-30-10 color hierarchy**: 60% warm archival paper (`#FAF7F2`) and elevated white cards (`#FFFFFF`), 30% warm editorial ink and stone-tinted neutrals (`#1B1917`, `#635F56`, `#F3EFE6`, `#E6E1D5`), and 10% Lakers Purple & Gold accents—where Purple (`50–950`, anchored at `700: #461D6E`) is strictly reserved for **clickable actions, links, focus rings, and active states**, while bright Gold (`#FDB927`) acts as a 1% razor-thin indicator or badge on deep purple.
 
 ### Dual-Site Architecture
 
 This `DESIGN.md` is the single visual source of truth shared across two synchronized repositories:
 
-- **Personal Portfolio (`personal_website` → `https://jeromelau.vercel.app/`)**: Static multi-page editorial showcase with in-place EN/ZH switching (`site-i18n.js`). Canonical copy of this file lives at `personal_website/DESIGN.md`.
-- **NotionNext Blog (`Notionnext-website` → `https://jerome824.vercel.app/`, title `JeromeBlog`)**: Next.js + Tailwind CSS using the customized `matery` theme, supporting both the warm paper light mode and deep plum-charcoal dark mode. Mirrored at `Notionnext-website/DESIGN.md`.
+- **Personal Portfolio (`personal_website` → `https://jeromelau.vercel.app/`)**: Static multi-page editorial showcase with in-place EN/ZH switching (`site-i18n.js`). Canonical copy lives at `personal_website/DESIGN.md`.
+- **NotionNext Blog (`Notionnext-website` → `https://jerome824.vercel.app/`, title `JeromeBlog`)**: Next.js + Tailwind CSS using the customized `matery` theme, supporting both the warm paper light mode and desaturated deep plum-charcoal dark mode. Mirrored at `Notionnext-website/DESIGN.md`.
 
 ## Colors
 
@@ -23,8 +23,17 @@ This `DESIGN.md` is the single visual source of truth shared across two synchron
 colors:
   primary: "#461D6E"
   on-primary: "#FFFFFF"
-  primary-deep: "#2A1042"
-  primary-soft: "#F4EFF9"
+  purple-50: "#F7F3FB"
+  purple-100: "#ECE3F5"
+  purple-200: "#D8C5EE"
+  purple-300: "#C49BF2"
+  purple-400: "#A36CE0"
+  purple-500: "#8249C2"
+  purple-600: "#632D9B"
+  purple-700: "#461D6E"
+  purple-800: "#341553"
+  purple-900: "#230D3A"
+  purple-950: "#160726"
   secondary: "#FDB927"
   secondary-deep: "#B45309"
   tertiary: "#264639"
@@ -39,17 +48,22 @@ colors:
   line: "#E6E1D5"
   dark-canvas: "#0E0D12"
   dark-surface: "#16141C"
+  dark-line: "#2A2633"
   dark-ink: "#E7E5E4"
   dark-ink-soft: "#A8A29E"
+  dark-purple: "#C49BF2"
+  dark-gold: "#EAB949"
 ```
 
-The palette layers warm archival neutrals underneath disciplined Lakers Purple & Gold, plus two domain-specific semantic accents:
+The palette implements **60-30-10 restraint**, a unified **Purple 50–950 tonal scale**, and **One Color for Clickable Things**:
 
-- **Warm Paper Foundation:** `{colors.canvas}` (`#FAF7F2`) is the universal light-mode page ground; `{colors.surface}` (`#FFFFFF`) is reserved for elevated cards and inputs; `{colors.surface-alt}` (`#F3EFE6`) and `{colors.footer-bg}` (`#F5F2EB`) create subtle recessed zones (callouts, copyright blocks, footer).
-- **Editorial Ink:** `{colors.ink}` (`#1B1917`) carries headlines and primary copy (16.4:1 contrast on canvas); `{colors.ink-soft}` (`#635F56`) handles secondary descriptions and nav links (5.95:1 on canvas); `{colors.ink-muted}` (`#726C62`) is the minimum accessible tone for timestamps and captions (4.87:1 on canvas — replacing legacy `#989284` which drops to 2.9:1).
-- **Lakers Purple & Gold:** `{colors.primary}` (`#461D6E`) drives primary CTAs, active tags, scrollbar thumbs, and card hover borders. `{colors.primary-deep}` (`#2A1042`) handles deep hover/gradient anchors. `{colors.secondary}` (`#FDB927`) is **bright gold** (1.62:1 on light canvas — unreadable as light-mode text!), reserved strictly for 2px nav underlines, 3px scroll-progress bar, borders, text on `{colors.primary}`/`{colors.primary-deep}` (7.31:1 / 9.71:1), dark ink badges (`#1B1917` on `#FDB927`, 10.14:1), and dark-mode highlights (`#FDB927` on `#0E0D12`, 11.19:1). When an amber/gold text highlight is needed on light paper, use `{colors.secondary-deep}` (`#B45309`, 4.7:1).
-- **Domain Accents:** `{colors.tertiary}` (`#264639`, Deep Evergreen) signals Direct Air Capture (DAC), Life Cycle Assessment (LCA), and engineering research sections; `{colors.alpine-indigo}` (`#274D6E`, Fuji Indigo) signals travel dispatches and contemplative essays.
-- **Blog Dark Mode (`matery` `.dark`):** `{colors.dark-canvas}` (`#0E0D12`) paired with `{colors.dark-surface}` (`#16141C`), `{colors.dark-ink}` (`#E7E5E4`, 15.42:1), and `{colors.dark-ink-soft}` (`#A8A29E`, 7.23:1). In dark mode, `{colors.secondary}` (`#FDB927`) becomes the primary accessible link/hover highlight.
+- **60% Dominant Paper (`{colors.canvas}` / `{colors.surface}`):** Archival `#FAF7F2` page ground and `#FFFFFF` cards keep long-form reading effortless.
+- **30% Secondary Neutrals (`{colors.ink}`, `{colors.ink-soft}`, `{colors.ink-muted}`, `{colors.surface-alt}`, `{colors.footer-bg}`, `{colors.line}`):** Warm ink (`#1B1917`, 16.4:1 on canvas), secondary prose (`#635F56`, 5.95:1), and accessible metadata (`#726C62`, 4.87:1 — never legacy `#989284`). **Non-clickable decorative kickers, numbered labels, and eyebrows use these warm neutrals rather than interactive purple.**
+- **10% Lakers Purple & Gold (9% Purple Scale + 1% Gold):**
+  - **Purple 50–950 (`{colors.purple-50}`..`{colors.purple-950}`):** Replaces all ad-hoc purple variants (`#2A1042`, `#30134C`, `#351454`, `#572488`, `#5A278C`, `#5c2a8c`, `#6f35a8`). Soft surface tints use `purple-50` (`#F7F3FB`) / `purple-100` (`#ECE3F5`); default primary actions use `purple-700` (`#461D6E`, 12.64:1 with white); hover shifts one step to `purple-800` (`#341553`); pressed (`:active`) shifts to `purple-900` (`#230D3A`).
+  - **Gold (`{colors.secondary}` `#FDB927`):** Strictly 1% accent — `2px` nav underlines, `3px` progress indicator, borders, and high-contrast text on `purple-700`/`800`/`900` (7.31:1–10.21:1) or `ink` (10.14:1). On light paper, amber text highlights use `{colors.secondary-deep}` (`#B45309`, 4.7:1).
+- **Domain Accents:** `{colors.tertiary}` (`#264639`, Deep Evergreen) and `{colors.alpine-indigo}` (`#274D6E`, Fuji Indigo) appear solely as restrained semantic badges (DAC/LCA and Travel), never competing with primary clickable purple.
+- **Tuned Blog Dark Mode (`matery` `.dark`):** Never simply invert light mode or place high-saturation `#FDB927` glare on `#0E0D12`. Use `{colors.dark-canvas}` (`#0E0D12`), `{colors.dark-surface}` (`#16141C`), `{colors.dark-line}` (`#2A2633`), `{colors.dark-ink}` (`#E7E5E4`, 15.42:1), `{colors.dark-ink-soft}` (`#A8A29E`, 7.23:1), lightened `{colors.dark-purple}` (`#C49BF2`, 8.59:1), and desaturated `{colors.dark-gold}` (`#EAB949`, 10.63:1).
 
 ## Typography
 
@@ -76,7 +90,7 @@ typography:
   body-lg:
     fontFamily: "Plus Jakarta Sans, Noto Sans SC, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: 18px
-    fontWeight: "300"
+    fontWeight: "400"
     lineHeight: 1.65
     letterSpacing: -0.005em
   body-md:
@@ -106,17 +120,18 @@ typography:
   brand-sans:
     fontFamily: "Plus Jakarta Sans, Noto Sans SC, sans-serif"
     fontSize: 13px
-    fontWeight: "800"
+    fontWeight: "700"
     lineHeight: 1.0
     letterSpacing: 0.16em
 ```
 
-Four purposeful font families carry distinct editorial roles:
+Four purposeful font families carry distinct editorial roles with strict weight and typographic discipline:
 
-- **Editorial Serif (`Newsreader` + `Noto Serif SC`):** Headlines (`h1`, `h2`, card titles, `.editorial-display`). Regular/Medium weights (`400`–`500`) preserve broadsheet elegance; italicized `Newsreader` carries emotional or academic emphasis. Fluid desktop scaling uses `clamp(2.8rem, 5.4vw, 4.8rem)` for the hero display title.
-- **Humanist Sans (`Plus Jakarta Sans` + `Noto Sans SC`):** Body prose, navigation links, lead paragraphs (weight `300` at `1.05rem–1.35rem`), and UI controls. Every page in `personal_website` and the blog must load `Noto Serif SC` and `Noto Sans SC` alongside Latin fonts so in-place ZH/EN switching never falls back to raw system Song/Hei fonts.
-- **Technical Monospace (`JetBrains Mono`):** Kickers (`01 / ...`), timestamps, DOIs, reading-time badges, tag counts, and live-sync status pills. Typically uppercase with `0.12em` tracking and tabular numerals (`font-variant-numeric: tabular-nums`).
-- **Signature Script (`Caveat`):** Reserved exclusively for the handwritten `Jerome` / `JL` signature mark paired with uppercase `LAU` in `{typography.brand-sans}`. Never use `Caveat` for body text or section headings.
+- **Three Core Weights (`400 / 500–600 / 700`):** Body and lead paragraphs use crisp `400` Regular (never weak `300` on light paper); labels and interactive UI use `500–600`; strong headings and `.sig-sans` use `700` (never unloaded `800`).
+- **Editorial Serif (`Newsreader` + `Noto Serif SC`):** Headlines (`h1`, `h2`, `.editorial-display`) with `font-optical-sizing: auto` and `text-wrap: balance` to eliminate single-word widows.
+- **Humanist Sans (`Plus Jakarta Sans` + `Noto Sans SC`):** Body prose constrained to a comfortable **`45–75ch` (`max-width: 65ch`) measure**, left-aligned (`text-align: left`, never `justify` on web abstracts), with `text-wrap: pretty`.
+- **Technical Monospace (`JetBrains Mono`):** Kickers, dates, DOIs, counters, and tables using `font-variant-numeric: tabular-nums` so columns align cleanly.
+- **Hanging Punctuation & Signature Script:** `blockquote` enables `hanging-punctuation: first allow-end`; `Caveat` is reserved strictly for the handwritten `Jerome` mark.
 
 ## Layout & Spacing
 
@@ -134,19 +149,18 @@ spacing:
   container-max: 1200px
 ```
 
-Content sits in centered reading containers (`max-width: 1140px–1200px`, prose measure `62ch`) with generous horizontal breathing room (`clamp(1.25rem, 4.5vw, 4rem)`) and fluid vertical section rhythm (`clamp(4rem, 7vw, 6rem)`).
+Content sits in centered reading containers (`max-width: 1140px–1200px`, long-form prose measure `65ch`) with generous horizontal breathing room (`clamp(1.25rem, 4.5vw, 4rem)`) and fluid vertical section rhythm (`clamp(4rem, 7vw, 6rem)`).
 
-- **Fixed Top Navigation:** Standardized across all `personal_website` pages at `{spacing.nav-height}` (`74px`, replacing the `80px` drift on paper subpages), frosted glass `rgba(250, 247, 242, 0.90)` with `backdrop-filter: blur(14px)` and a `1px` `{colors.line}` bottom rule.
-- **Responsive Breakpoints:** Mobile-first collapse at `860px` (static site nav drawer) and `720px` / `960px` / `1140px` (`Notionnext-website` Tailwind breakpoints). On mobile, hero/article grids stack cleanly to a single column with zero horizontal overflow (`overflow-x: clip`).
+- **Fixed Top Navigation:** Standardized across all `personal_website` pages at `{spacing.nav-height}` (`74px`), frosted glass `rgba(250, 247, 242, 0.92)` with `backdrop-filter: blur(14px)` and a `1px` `{colors.line}` bottom rule.
+- **Blog TOC Clearance (`1280px+`):** `CatalogWrapper` sizes the floating sidebar to `xl:w-56 xl:-mr-60` / `2xl:w-64 2xl:-mr-72` so it never clips at `1280×800`.
 
 ## Elevation & Depth
 
-Depth relies on **Warm Paper Stacking + Hairline Definition**, not heavy drop shadows:
+Depth relies on **Warm Paper Stacking + Tinted Shadows** (never pure-black `rgba(0, 0, 0, ...)` drop shadows):
 
-1. **Ground (`{colors.canvas}`):** Archival `#FAF7F2` with an ultra-subtle fixed noise grain overlay (`opacity: 0.025` on static pages).
-2. **Surface (`{colors.surface}`):** Crisp `#FFFFFF` cards separated by a `1px solid` `{colors.line}` (`#E6E1D5`) hairline border and whisper-quiet resting shadow (`0 4px 18px rgba(0, 0, 0, 0.02)`).
-3. **Interactive Hover Lift:** Cards elevate by `-3px` to `-4px` on hover, shifting border to `{colors.primary}` (`#461D6E`) and casting a subtle purple-tinted shadow (`0 12px 28px rgba(70, 29, 110, 0.08)`).
-4. **Sticky Chrome:** Fixed navbar and sticky topic filter bar use frosted warm paper (`backdrop-filter: blur(14px)`) rather than opaque dark bars.
+1. **Ground (`{colors.canvas}`):** Archival `#FAF7F2` with subtle grain overlay (`opacity: 0.025`).
+2. **Surface (`{colors.surface}`):** `#FFFFFF` cards separated by `1px solid` `{colors.line}` (`#E6E1D5`) and warm-ink tinted resting shadows (`rgba(27, 25, 23, 0.04)`).
+3. **Interactive Hover Lift:** Interactive cards lift `-2px` to `-4px` on hover, shifting border to `{colors.purple-700}` (`#461D6E`) and casting a purple-tinted shadow (`rgba(42, 16, 66, 0.10)`).
 
 ## Shapes
 
@@ -161,11 +175,7 @@ rounded:
   pill: 9999px
 ```
 
-Corner radii follow semantic container weight:
-
-- **Editorial & Blog Cards:** `{rounded.md}` (`8px`) for blog post cards and dispatches; `{rounded.lg}` (`10px`) for academic paper cards.
-- **Featured Hero Showcase Frame:** `{rounded.2xl}` (`28px`) outer container with `{rounded.xl}` (`20px`) nested photo frames (e.g., Contact hero card).
-- **Badges & Micro-Chips:** `{rounded.sm}` (`6px`) for structured technical/credential hero badges; `{rounded.pill}` (`9999px`) for interactive filter pills, tag capsules, search inputs, language toggle buttons, and floating action buttons.
+Corner radii follow semantic container weight: `{rounded.md}` (`8px`) for blog cards/dispatches, `{rounded.lg}` (`10px`) for paper cards, `{rounded.2xl}` (`28px`) / `{rounded.xl}` (`20px`) for hero showcase frames, `{rounded.sm}` (`6px`) for static credential chips, and `{rounded.pill}` (`9999px`) for interactive buttons, pills, and search inputs.
 
 ## Motion & Micro-interaction
 
@@ -189,17 +199,18 @@ motion:
     timingFunction: "cubic-bezier(0.32, 0.72, 0, 1)"
 ```
 
-Transitions feel poised, tactile, and mechanical—never bouncy or theatrical:
+Every interactive control implements **complete five-state feedback**:
 
-- **Nav Underline Sweep:** `2px` `{colors.secondary}` (`#FDB927`) underline expands smoothly from `width: 0` (or `scaleX(0)`) to `100%` over `{motion.base}` (`240ms`).
-- **Scroll Progress Indicator:** A `3px` fixed top bar in `{colors.secondary}` (`#FDB927`) tracks reading depth cleanly across long monographs.
-- **Accessibility:** Always honor `@media (prefers-reduced-motion: reduce)` by collapsing smooth scrolling and transition durations.
+1. **Default:** Crisp border/surface contrast (`>= 4.5:1`).
+2. **Hover:** One tonal step shift (`purple-700` → `purple-800`, or `purple-50` → `purple-100`) with tinted shadow lift.
+3. **Pressed (`:active`):** Tactile damping (`transform: scale(0.98)`) and deeper step (`purple-900`).
+4. **Focused (`:focus-visible`):** `2px` solid `{colors.purple-700}` ring in light mode (`{colors.dark-gold}` `#EAB949` in dark mode) plus `3px` offset/soft halo (`rgba(70, 29, 110, 0.12)`).
+5. **Disabled & Error:** Reduced opacity (`0.55`), `cursor: not-allowed`, and explicit icon + descriptive message (never color alone).
 
 ## Voice & Content Strategy
 
-- **Bilingual Parity (EN / ZH):** `personal_website` uses in-place DOM switching via `site-i18n.js`; `Notionnext-website` uses `themes/matery/utils/bilingual.js` (`translateLabel`). Copy in both languages must keep parallel editorial dignity—academic precision on DAC/LCA project pages, warm personal candor on `About`, `Topics`, and `Blog` dispatches.
-- **No Synthetic Filler:** Never use Lorem Ipsum or generic AI-portfolio slogans. Every metric, quote, book note, and citation traces back to Jerome's real papers, Notion `Second Brain`, or `Personal Website / Jerome` entries.
-- **Editorial Kicker Pattern:** Major sections open with a short uppercase `JetBrains Mono` kicker prefixed by a `18px × 1px` `{colors.secondary}` gold hairline rule.
+- **Bilingual Parity (EN / ZH):** `personal_website` uses in-place DOM switching via `site-i18n.js`; `Notionnext-website` uses `themes/matery/utils/bilingual.js`. Both languages preserve parallel editorial dignity and `45–75ch` reading width.
+- **No Synthetic Filler:** Every metric, quote, book note, and citation traces back to Jerome's real papers, Notion `Second Brain`, or `Personal Website / Jerome` entries.
 
 ## Components
 
@@ -216,8 +227,14 @@ components:
     typography: "{typography.body-sm}"
     padding: "{spacing.sm}"
   nav-cta:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.primary}"
+    backgroundColor: "{colors.purple-50}"
+    textColor: "{colors.purple-700}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.sm}"
+  nav-cta-hover:
+    backgroundColor: "{colors.purple-100}"
+    textColor: "{colors.purple-700}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.pill}"
     padding: "{spacing.sm}"
@@ -228,11 +245,47 @@ components:
     rounded: "{rounded.pill}"
     padding: "{spacing.md}"
   button-primary-hover:
-    backgroundColor: "{colors.primary-deep}"
+    backgroundColor: "{colors.purple-800}"
     textColor: "{colors.secondary}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.pill}"
     padding: "{spacing.md}"
+  button-primary-active:
+    backgroundColor: "{colors.purple-900}"
+    textColor: "{colors.secondary}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.md}"
+  button-soft:
+    backgroundColor: "{colors.purple-600}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.md}"
+  button-mid:
+    backgroundColor: "{colors.purple-500}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.md}"
+  pill-tint:
+    backgroundColor: "{colors.purple-200}"
+    textColor: "{colors.purple-900}"
+    typography: "{typography.label-mono}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.xs}"
+  pill-deep-contrast:
+    backgroundColor: "{colors.purple-950}"
+    textColor: "{colors.purple-300}"
+    typography: "{typography.label-mono}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.xs}"
+  badge-light-purple:
+    backgroundColor: "{colors.purple-400}"
+    textColor: "{colors.purple-950}"
+    typography: "{typography.label-mono}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
   badge-gold:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.ink}"
@@ -297,27 +350,39 @@ components:
     textColor: "{colors.dark-ink-soft}"
     typography: "{typography.label-mono}"
     padding: "{spacing.xs}"
+  dark-link:
+    backgroundColor: "{colors.dark-surface}"
+    textColor: "{colors.dark-purple}"
+    typography: "{typography.body-sm}"
+    padding: "{spacing.xs}"
+  dark-accent-gold:
+    backgroundColor: "{colors.dark-surface}"
+    textColor: "{colors.dark-gold}"
+    typography: "{typography.label-mono}"
+    padding: "{spacing.xs}"
+  dark-divider-rule:
+    backgroundColor: "{colors.dark-line}"
+    height: 1px
 ```
 
 ### Dual-Site Component Mapping
 
-- **Navbar & Language Toggle:** In `personal_website`, `.site-nav` (`74px` height) houses `.brand-signature-mark` on the left, `.nav-center-menu` in the center, and `.nav-right-tools` (search input, paired `.nav-lang-btn`, and `.nav-cta-btn`) on the right. In `Notionnext-website`, `themes/matery/components/Header.js` and `LangSwitcher.js` mirror the same translucent `#FAF7F2` bar, `2px` `#FDB927` menu underline, and purple pill language toggle.
-- **Post & Paper Cards:** `personal_website` `.blog-card` / `.dispatch-row` / `.paper-card` and `Notionnext-website` `BlogPostCard.js` share `{colors.surface}` (`#FFFFFF`), `1px` `{colors.line}` (`#E6E1D5`) border, `{rounded.md}` (`8px`)–`{rounded.lg}` (`10px`) corners, and the purple-border + purple-shadow hover lift.
-- **Tags & Domain Pills:** Default pills use `{colors.primary-soft}` tint (`rgba(70, 29, 110, 0.06–0.08)`) with `{colors.primary}` text; active/selected pills switch to solid `{colors.primary}` background with `{colors.secondary}` gold text (`7.31:1` contrast).
-- **Footer:** Both sites anchor on `{colors.footer-bg}` (`#F5F2EB`) with a `1px` `{colors.line}` top border, `{colors.ink-soft}` copy, and cross-site navigation (`Portfolio ↗` / `JeromeBlog`).
+- **Navbar & Language Toggle:** `personal_website` `.site-nav` (`74px`) and `Notionnext-website` `Header.js` / `LangSwitcher.js` share the frosted `#FAF7F2` bar, `2px` `#FDB927` active underline, and `purple-50` → `purple-700` → `purple-800` → `purple-900` interactive states.
+- **Post, Dispatch & Paper Cards:** Share `{colors.surface}`, `1px` `{colors.line}` border, tinted resting/hover shadows, and purple hover border. Non-clickable category/kicker eyebrows stay neutral (`ink-soft`/`ink-muted`); clickable CTAs and card titles/actions carry `purple-700`/`purple-800`.
+- **Footer:** Both sites anchor on `{colors.footer-bg}` (`#F5F2EB`) with `{colors.line}` divider and cross-site navigation (`Portfolio ↗` / `JeromeBlog`).
 
 ## Do's and Don'ts
 
 ### Do
-- **Do** keep `#FAF7F2` (`{colors.canvas}`) as the universal light-mode background and `#0E0D12` (`{colors.dark-canvas}`) for blog dark mode.
-- **Do** reserve `#FDB927` (`{colors.secondary}`) for hairlines, `2px` active/hover underlines, borders, dark-mode accents, or text paired with `#461D6E`/`#2A1042`/`#1B1917`.
-- **Do** include `Noto Serif SC` and `Noto Sans SC` in every page/theme font stack so Chinese translations never degrade to unstyled OS fallback fonts.
-- **Do** keep `AGENTS.md` guardrails intact alongside this file (`personal_website/AGENTS.md` and `Notionnext-website/AGENTS.md` govern domains, CORS, and Notion sync).
-- **Do** centralize `:root` tokens into a shared CSS layer in `personal_website` and Tailwind theme extensions in `Notionnext-website` rather than duplicating inline `<style>:root` blocks or hardcoding `bg-[#461D6E]` across new components.
+- **Do** enforce the **60-30-10** split (`#FAF7F2`/`#FFFFFF` 60%, warm neutrals 30%, Purple `50–950` + 1% Gold 10%).
+- **Do** keep Purple (`purple-700`/`800`/`900`) strictly for **clickable/interactive elements and active states**; non-clickable kickers and labels stay in warm neutral ink.
+- **Do** use the unified **Purple 50–950** scale everywhere instead of inventing ad-hoc purple hexes (`#30134C`, `#351454`, `#572488`, `#5c2a8c`, `#6f35a8`).
+- **Do** tint all card/button shadows with warm ink (`27 25 23`) or deep purple (`42 16 66`), and desaturate dark-mode highlights (`#EAB949`, `#C49BF2`).
+- **Do** keep `400 / 500–600 / 700` weights, `65ch` prose measure, left-aligned abstracts, `tabular-nums`, and `text-wrap: balance`.
 
 ### Don't
-- **Don't** place `#FDB927` text directly on `#FAF7F2` or `#FFFFFF` backgrounds (1.62:1 contrast — fails WCAG AA). Use `#B45309` (`{colors.secondary-deep}`) or `#461D6E` (`{colors.primary}`) instead.
-- **Don't** use `#989284` for readable text or timestamps on `#FAF7F2` (2.9:1 contrast); use `#726C62` (`{colors.ink-muted}`, 4.87:1) or `#635F56` (`{colors.ink-soft}`, 5.95:1).
-- **Don't** introduce unrelated template colors (such as NotionNext's default `#3758F9` blue or `scrollcraft.css`'s un-overridden `#08090b` / `#d8ff3e` neon defaults) into user-facing surfaces.
-- **Don't** mix `74px` and `80px` navbar heights across pages, or leave duplicate footer CSS systems (`.mel-footer` + `.site-footer`) in the same stylesheet.
-- **Don't** re-enable `WIDGET_PET` or `ENABLE_RSS` in the blog, or add unrequested neon glows, glassmorphism cards over complex photography, or generic placeholder copy.
+- **Don't** place `#FDB927` text on `#FAF7F2` or `#FFFFFF` (1.62:1 contrast), or use glaring `#FDB927` for long text in dark mode (use `#EAB949`).
+- **Don't** use pure-black `rgba(0, 0, 0, ...)` drop shadows on warm paper cards or inputs.
+- **Don't** use `text-align: justify` on web abstracts or `font-weight: 800` / weak `300` on reading prose.
+- **Don't** rely on color alone for form errors or chart meaning—pair with explicit icons and labels.
+- **Don't** replace Blog `Hero.js`'s full-screen cover photo or redesign `favicon.svg` in this pass (reserved for a dedicated brand-symbol session).

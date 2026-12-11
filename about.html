@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="scrollcraft.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=2">
   
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,27 +20,29 @@
 
     /* Page Header */
     .page-hero { padding: 150px 0 60px 0; border-bottom: 1px solid var(--sc-line); }
-    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--lakers-purple); margin-bottom: 1.2rem; font-weight: 600; }
+    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); margin-bottom: 1.2rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .page-kicker::before { content: ""; width: 18px; height: 1px; background: var(--lakers-gold); }
     .page-title { font-family: var(--sc-font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.5rem; }
-    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 300; max-width: 720px; line-height: 1.6; }
+    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 400; max-width: 65ch; line-height: 1.65; }
 
     /* Content Layout */
     .about-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(4rem, 7vw, 6rem) 0; }
+    .prose { max-width: 65ch; }
     .prose h2 { font-family: var(--sc-font-display); font-size: 2rem; margin: 2.4rem 0 1rem 0; font-weight: 500; color: var(--sc-ink); }
     .prose h2:first-of-type { margin-top: 0; }
-    .prose p { font-size: 1.05rem; color: #383531; margin-bottom: 1.4rem; line-height: 1.75; }
+    .prose p { font-size: 1.05rem; color: var(--sc-ink); margin-bottom: 1.4rem; line-height: 1.75; }
 
     /* Skill blocks */
     .skills-category-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 1.6rem; margin-bottom: 1.4rem; }
-    .skills-cat-title { font-family: var(--sc-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 0.6rem; }
+    .skills-cat-title { font-family: var(--sc-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 0.6rem; }
     .skills-cat-items { font-size: 0.95rem; color: var(--sc-ink); font-weight: 500; }
 
     .interest-tag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
     .interest-tag-pill { background: var(--sc-surface); border: 1px solid var(--sc-line); padding: 12px 14px; border-radius: 6px; font-size: 0.9rem; }
-    .interest-tag-pill b { display: block; font-size: 0.76rem; font-family: var(--sc-font-mono); color: var(--lakers-purple); margin-bottom: 2px; }
+    .interest-tag-pill b { display: block; font-size: 0.76rem; font-family: var(--sc-font-mono); color: var(--sc-ink-muted); margin-bottom: 2px; }
 
     .sidebar-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
-    .sidebar-title { font-family: var(--sc-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 1.2rem; }
+    .sidebar-title { font-family: var(--sc-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 1.2rem; }
     .sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.92rem; }
     .sidebar-list b { color: var(--sc-ink); font-weight: 600; }
 
@@ -65,7 +67,7 @@
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--lakers-purple);
+      color: var(--sc-ink-muted);
       font-weight: 600;
       display: block;
       margin-bottom: 0.6rem;
@@ -122,12 +124,12 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 200px 1fr;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.02);
-      transition: all 0.25s ease;
+      box-shadow: var(--sc-shadow-sm);
+      transition: all 0.25s var(--sc-ease-editorial);
     }
     .hobby-vcard:hover {
-      border-color: var(--lakers-purple);
-      box-shadow: 0 10px 28px rgba(70, 29, 110, 0.08);
+      border-color: var(--purple-700);
+      box-shadow: var(--sc-shadow-md);
       transform: translateY(-2px);
     }
     .hobby-vcard-media {
@@ -164,7 +166,7 @@
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--lakers-purple);
+      color: var(--sc-ink-muted);
       font-weight: 600;
     }
     .hobby-num {
@@ -299,7 +301,7 @@
           </p>
 
           <!-- Kyoto Sanzen-in Feature Photo -->
-          <figure style="margin: 2rem 0; background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 12px 12px 28px 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.03);">
+          <figure style="margin: 2rem 0; background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 12px 12px 28px 12px; box-shadow: var(--sc-shadow-sm);">
             <div style="border-radius: 4px; overflow: hidden; aspect-ratio: 4/3; max-height: 480px;">
               <img src="assets/profile-sanzenin.jpg" alt="Jerome Lau at Sanzen-in Temple, Kyoto" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy">
             </div>

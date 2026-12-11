@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="scrollcraft.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=2">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,15 +21,16 @@
     /* Hero */
     .page-hero { padding: 138px 0 46px 0; border-bottom: 1px solid var(--sc-line); }
     .hero-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1.1rem; }
-    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-accent); font-weight: 600; }
+    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .page-kicker::before { content: ""; width: 18px; height: 1px; background: var(--lakers-gold); }
     .sync-status-pill {
       font-family: var(--sc-font-mono); font-size: 0.7rem; font-weight: 600;
       padding: 3px 10px; border-radius: 99px;
-      background: rgba(70, 29, 110, 0.08); color: var(--lakers-purple);
-      border: 1px solid rgba(70, 29, 110, 0.18);
+      background: var(--sc-surface-alt); color: var(--sc-ink-soft);
+      border: 1px solid var(--sc-line);
     }
     .page-title { font-family: var(--sc-font-display); font-size: clamp(2.6rem, 4.8vw, 4rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.2rem; }
-    .page-lead { font-size: clamp(1.06rem, 1.5vw, 1.22rem); color: var(--sc-ink-soft); font-weight: 300; max-width: 820px; line-height: 1.65; }
+    .page-lead { font-size: clamp(1.06rem, 1.5vw, 1.22rem); color: var(--sc-ink-soft); font-weight: 400; max-width: 65ch; line-height: 1.65; }
 
     /* Controls: 9-Topic Quick-Jump & Filter Bar + Inline Search */
     .topic-controls-bar {
@@ -47,21 +48,26 @@
       color: var(--sc-ink-soft); background: var(--sc-surface);
       border: 1px solid var(--sc-line); border-radius: 99px;
       padding: 6px 12px; cursor: pointer; text-decoration: none;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s var(--sc-ease-editorial);
     }
     .topic-pill:hover, .topic-pill.active {
-      color: var(--lakers-purple);
-      border-color: var(--lakers-purple);
-      background: rgba(70, 29, 110, 0.06);
+      color: var(--purple-700);
+      border-color: var(--purple-700);
+      background: var(--purple-50);
     }
-    .topic-pill-num { font-family: var(--sc-font-mono); font-size: 0.68rem; color: var(--sc-ink-faint); }
+    .topic-pill:active {
+      background: var(--purple-100);
+      transform: scale(0.97);
+    }
+    .topic-pill-num { font-family: var(--sc-font-mono); font-size: 0.68rem; color: var(--sc-ink-faint); font-variant-numeric: tabular-nums; }
     .topic-pill-count {
       font-family: var(--sc-font-mono); font-size: 0.66rem; font-weight: 600;
       background: var(--sc-surface-alt); color: var(--sc-ink-soft);
       padding: 1px 6px; border-radius: 99px;
+      font-variant-numeric: tabular-nums;
     }
     .topic-pill.active .topic-pill-count, .topic-pill:hover .topic-pill-count {
-      background: var(--lakers-purple); color: var(--lakers-gold);
+      background: var(--purple-700); color: var(--lakers-gold);
     }
 
     .controls-search-meta { display: flex; align-items: center; gap: 10px; }
@@ -70,16 +76,18 @@
       background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 99px;
       padding: 7px 14px; font-size: 0.82rem; width: 200px; outline: none; color: var(--sc-ink);
     }
-    .inline-search-input:focus { border-color: var(--lakers-purple); }
+    .inline-search-input:focus { border-color: var(--purple-700); box-shadow: 0 0 0 3px rgba(70, 29, 110, 0.12); }
     .search-status-badge {
-      font-family: var(--sc-font-mono); font-size: 0.72rem; color: var(--lakers-purple);
+      font-family: var(--sc-font-mono); font-size: 0.72rem; color: var(--purple-700);
       display: none; align-items: center; gap: 8px;
     }
     .search-reset-btn {
-      background: rgba(70, 29, 110, 0.08); border: none; border-radius: 99px;
-      padding: 3px 9px; font-size: 0.72rem; font-weight: 600; color: var(--lakers-purple); cursor: pointer;
+      background: var(--purple-50); border: 1px solid var(--purple-200); border-radius: 99px;
+      padding: 3px 9px; font-size: 0.72rem; font-weight: 600; color: var(--purple-700); cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--sc-ease-editorial);
     }
-    .search-reset-btn:hover { background: var(--lakers-purple); color: var(--lakers-gold); }
+    .search-reset-btn:hover { background: var(--purple-800); border-color: var(--purple-800); color: var(--lakers-gold); }
+    .search-reset-btn:active { background: var(--purple-900); transform: scale(0.97); }
 
     /* Topics 2-Column Editorial Card Grid */
     .topics-section { padding: clamp(2.8rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem) 0; }
@@ -97,13 +105,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.025);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      box-shadow: var(--sc-shadow-sm);
+      transition: transform 0.28s var(--sc-ease-editorial), box-shadow 0.28s ease, border-color 0.28s ease;
       scroll-margin-top: 155px;
     }
     .topic-rich-card:hover {
-      border-color: var(--lakers-purple);
-      box-shadow: 0 14px 36px rgba(70, 29, 110, 0.09);
+      border-color: var(--purple-700);
+      box-shadow: var(--sc-shadow-md);
       transform: translateY(-3px);
     }
     .topic-rich-card.is-targeted {
@@ -160,13 +168,14 @@
       padding: 5px 11px; border-radius: 6px;
       font-family: var(--sc-font-mono); font-size: 0.72rem;
       color: var(--sc-ink); font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 12px rgba(var(--sc-shadow-tint), 0.12);
     }
     .topic-card-count-chip {
-      background: rgba(70, 29, 110, 0.88);
+      background: rgba(35, 13, 58, 0.90);
       color: var(--lakers-gold);
       padding: 4px 10px; border-radius: 99px;
       font-family: var(--sc-font-mono); font-size: 0.68rem; font-weight: 600;
+      font-variant-numeric: tabular-nums;
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     }
 
@@ -180,7 +189,7 @@
     }
     .topic-card-kicker {
       font-family: var(--sc-font-mono); font-size: 0.72rem; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 0.45rem;
+      letter-spacing: 0.1em; color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 0.45rem;
     }
     .topic-card-title {
       font-family: var(--sc-font-display); font-size: 1.8rem; font-weight: 500;
@@ -196,10 +205,10 @@
       padding: 0.95rem 1.15rem; border-radius: 8px; border: 1px solid var(--sc-line);
     }
     .topic-bullets-list li {
-      font-size: 0.86rem; color: #383531; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+      font-size: 0.86rem; color: var(--sc-ink); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
     }
     .topic-bullets-list li::before {
-      content: "•"; color: var(--lakers-purple); font-size: 1.15rem; line-height: 1.1; flex-shrink: 0;
+      content: "•"; color: var(--sc-ink-muted); font-size: 1.15rem; line-height: 1.1; flex-shrink: 0;
     }
 
     /* Matched Essays Mini-List */
@@ -220,15 +229,18 @@
       transition: all 0.18s ease;
     }
     .topic-essay-link:hover {
-      background: var(--sc-surface-alt); border-color: rgba(70, 29, 110, 0.25);
+      background: var(--sc-surface-alt); border-color: var(--purple-200);
+    }
+    .topic-essay-link:active {
+      transform: scale(0.99);
     }
     .topic-essay-title {
       font-size: 0.84rem; font-weight: 500; color: var(--sc-ink);
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .topic-essay-link:hover .topic-essay-title { color: var(--lakers-purple); }
+    .topic-essay-link:hover .topic-essay-title { color: var(--purple-700); }
     .topic-essay-date {
-      font-family: var(--sc-font-mono); font-size: 0.7rem; color: var(--sc-ink-faint); flex-shrink: 0;
+      font-family: var(--sc-font-mono); font-size: 0.7rem; color: var(--sc-ink-faint); flex-shrink: 0; font-variant-numeric: tabular-nums;
     }
 
     .topic-links-row {
@@ -237,16 +249,17 @@
     }
     .topic-btn-primary {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.83rem; font-weight: 600; color: var(--lakers-purple); text-decoration: none;
-      padding: 6px 14px; background: rgba(70, 29, 110, 0.08);
-      border-radius: 99px; transition: all 0.2s ease;
+      font-size: 0.83rem; font-weight: 600; color: var(--purple-700); text-decoration: none;
+      padding: 6px 14px; background: var(--purple-50); border: 1px solid var(--purple-200);
+      border-radius: 99px; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--sc-ease-editorial);
     }
-    .topic-btn-primary:hover { background: var(--lakers-purple); color: var(--lakers-gold); }
+    .topic-btn-primary:hover { background: var(--purple-800); border-color: var(--purple-800); color: var(--lakers-gold); }
+    .topic-btn-primary:active { background: var(--purple-900); transform: scale(0.97); }
     .topic-btn-secondary {
       font-size: 0.83rem; color: var(--sc-ink-soft); text-decoration: none; font-weight: 500;
       transition: color 0.2s ease;
     }
-    .topic-btn-secondary:hover { color: var(--sc-ink); text-decoration: underline; }
+    .topic-btn-secondary:hover { color: var(--purple-700); text-decoration: underline; }
 
     /* Search Empty State */
     .empty-search-state {

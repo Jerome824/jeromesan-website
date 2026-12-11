@@ -1,45 +1,78 @@
 /* ============================================================================
    Jerome Lau Personal Website — Unified Design System Theme Layer
    Source of truth: DESIGN.md (Jerome Lau Editorial System)
-   Loaded after scrollcraft.css across all pages to enforce shared tokens,
-   bilingual typography, accessible contrast, navigation, and footer chrome.
+   - 60-30-10 color hierarchy + Purple 50-950 tonal scale
+   - Purple strictly reserved for clickable/interactive & active states
+   - Tinted warm-ink / deep-purple elevation shadows (zero pure-black shadows)
+   - Complete 5-state interaction contract & typographic precision
    ============================================================================ */
 
 :root {
-  /* Warm Paper & Surface Hierarchy */
+  /* 60% Warm Paper & Elevated Surface Hierarchy */
   --sc-canvas: #FAF7F2;
   --sc-surface: #FFFFFF;
   --sc-surface-alt: #F3EFE6;
   --sc-surface-card: #FAF8F5;
   --sc-footer-bg: #F5F2EB;
 
-  /* Editorial Ink (WCAG AA+ on #FAF7F2 and #FFFFFF) */
+  /* 30% Warm Editorial Ink & Stone Neutrals */
   --sc-ink: #1B1917;
   --sc-ink-soft: #635F56;
-  --sc-ink-muted: #726C62;     /* 4.87:1 on #FAF7F2 (replaces legacy 2.9:1 #989284) */
+  --sc-ink-muted: #726C62;     /* 4.87:1 on #FAF7F2 (WCAG AA) */
   --sc-ink-faint: var(--sc-ink-muted);
 
-  /* Hairlines & Dividers */
   --sc-line: #E6E1D5;
   --sc-line-light: #ECE7DC;
   --sc-line-heavy: #C8C2B7;
 
-  /* Domain Semantic Accents */
+  /* Domain Semantic Badges (restrained non-competing accents) */
   --sc-accent: #264639;        /* Deep Evergreen (DAC / LCA & Clean Energy) */
   --sc-accent-ink: #FFFFFF;
   --sc-accent-fuji: #274D6E;   /* Alpine Indigo (Travel & Contemplation) */
 
-  /* Lakers Purple & Gold Discipline */
-  --lakers-purple-deep: #2A1042;
-  --lakers-purple: #461D6E;
-  --lakers-purple-light: #5A278C;
-  --lakers-purple-soft: #F4EFF9;
+  /* 10% Lakers Purple (50-950 Scale) & Gold Discipline */
+  --purple-50: #F7F3FB;
+  --purple-100: #ECE3F5;
+  --purple-200: #D8C5EE;
+  --purple-300: #C49BF2;
+  --purple-400: #A36CE0;
+  --purple-500: #8249C2;
+  --purple-600: #632D9B;
+  --purple-700: #461D6E;
+  --purple-800: #341553;
+  --purple-900: #230D3A;
+  --purple-950: #160726;
+
+  --lakers-purple: var(--purple-700);
+  --lakers-purple-deep: var(--purple-900);
+  --lakers-purple-light: var(--purple-600);
+  --lakers-purple-soft: var(--purple-50);
+
   --lakers-gold: #FDB927;
   --lakers-gold-bright: #FFC72C;
   --lakers-gold-soft: #FFE5A3;
   --lakers-gold-deep: #B45309; /* 4.70:1 on #FAF7F2 for accessible amber text */
 
-  /* Bilingual Typography Stacks */
+  /* Status & Validation */
+  --sc-error: #B91C1C;
+  --sc-error-bg: #FEF2F2;
+  --sc-error-border: #FECACA;
+  --sc-success: #15803D;
+  --sc-success-bg: #F0FDF4;
+  --sc-success-border: #BBF7D0;
+
+  /* Tinted Shadows (warm ink & deep purple, never flat rgba(0,0,0)) */
+  --sc-shadow-tint: 27 25 23;
+  --sc-shadow-purple: 42 16 66;
+  --sc-shadow-xs: 0 1px 3px rgba(var(--sc-shadow-tint), 0.04);
+  --sc-shadow-sm: 0 4px 16px -2px rgba(var(--sc-shadow-tint), 0.04),
+                  0 1px 4px rgba(var(--sc-shadow-tint), 0.03);
+  --sc-shadow-md: 0 12px 28px -6px rgba(var(--sc-shadow-purple), 0.10),
+                  0 3px 8px rgba(var(--sc-shadow-tint), 0.04);
+  --sc-shadow-lg: 0 18px 40px -10px rgba(var(--sc-shadow-purple), 0.14),
+                  0 6px 14px rgba(var(--sc-shadow-tint), 0.05);
+
+  /* Bilingual Typography Stacks (Core weights: 400 / 500-600 / 700) */
   --sc-font-display: "Newsreader", "Noto Serif SC", Georgia, serif;
   --sc-font-text: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --sc-font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -51,7 +84,7 @@
   --sc-ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Base Surfaces & Scrollcraft Override (prevent #08090b / #d8ff3e leaks) */
+/* Base Surfaces & Scrollcraft Override */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -76,31 +109,50 @@ body {
   background-color: var(--sc-canvas);
   color: var(--sc-ink);
   font-family: var(--sc-font-text);
+  font-weight: 400;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
+/* Typographic Precision */
+h1, h2, h3, .page-title, .card-title, .blog-card-title, .dispatch-title, .topic-card-title {
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+p, li, .page-lead, .hero-lead {
+  text-wrap: pretty;
+}
+
+blockquote {
+  hanging-punctuation: first allow-end;
+}
+
+table, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 ::selection {
-  background-color: #EBD6CA;
-  color: var(--sc-ink);
+  background-color: var(--purple-100);
+  color: var(--purple-900);
 }
 
 :root {
-  caret-color: var(--lakers-purple);
-  accent-color: var(--lakers-purple);
+  caret-color: var(--purple-700);
+  accent-color: var(--purple-700);
 }
 
 :focus-visible {
-  outline: 2px solid var(--lakers-purple);
+  outline: 2px solid var(--purple-700);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 @supports (scrollbar-color: auto) {
   html {
-    scrollbar-color: color-mix(in oklab, var(--lakers-purple) 35%, transparent) transparent;
+    scrollbar-color: color-mix(in oklab, var(--purple-700) 35%, transparent) transparent;
     scrollbar-width: thin;
   }
 }
@@ -132,12 +184,16 @@ body {
   gap: 4px;
   text-decoration: none;
   color: var(--sc-ink);
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.16s var(--sc-ease-editorial);
   flex-shrink: 0;
 }
 
 .brand-signature-mark:hover {
-  opacity: 0.8;
+  opacity: 0.82;
+}
+
+.brand-signature-mark:active {
+  transform: scale(0.98);
 }
 
 .sig-script {
@@ -151,7 +207,7 @@ body {
 .sig-sans {
   font-family: var(--sc-font-text);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--sc-ink);
   text-transform: uppercase;
@@ -231,8 +287,8 @@ body {
 
 .nav-search-input:focus {
   width: 225px;
-  border-color: var(--lakers-purple);
-  box-shadow: 0 0 0 3px rgba(70, 29, 110, 0.08);
+  border-color: var(--purple-700);
+  box-shadow: 0 0 0 3px rgba(70, 29, 110, 0.12);
 }
 
 .nav-search-icon {
@@ -244,22 +300,82 @@ body {
   pointer-events: none;
 }
 
+/* Complete 5-State Interactive Controls */
 .nav-cta-btn {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--lakers-purple);
+  color: var(--purple-700);
   text-decoration: none;
   padding: 7px 18px;
-  background: var(--lakers-purple-soft);
-  border: 1px solid rgba(70, 29, 110, 0.2);
+  background: var(--purple-50);
+  border: 1px solid var(--purple-200);
   border-radius: 9999px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--sc-ease-editorial), box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .nav-cta-btn:hover {
-  background: var(--lakers-purple);
+  background: var(--purple-700);
+  border-color: var(--purple-700);
   color: var(--lakers-gold);
+  box-shadow: var(--sc-shadow-sm);
+}
+
+.nav-cta-btn:active {
+  background: var(--purple-900);
+  border-color: var(--purple-900);
+  color: var(--lakers-gold);
+  transform: scale(0.98);
+}
+
+.nav-lang-btn {
+  color: var(--purple-700);
+  border-color: var(--sc-line);
+  background: var(--sc-surface);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--sc-ease-editorial), box-shadow 0.2s ease;
+}
+
+.nav-lang-btn:hover {
+  color: var(--purple-800);
+  border-color: var(--purple-700);
+  background: var(--purple-50);
+  transform: translateY(-1px);
+  box-shadow: var(--sc-shadow-sm);
+}
+
+.nav-lang-btn:active {
+  background: var(--purple-100);
+  border-color: var(--purple-800);
+  transform: scale(0.98);
+}
+
+.mobile-lang-pill {
+  color: var(--purple-700);
+  background: var(--purple-50);
+  border-color: var(--purple-200);
+}
+
+.mobile-lang-pill:hover {
+  background: var(--purple-700);
+  border-color: var(--purple-700);
+  color: var(--lakers-gold);
+}
+
+.mobile-lang-pill:active {
+  background: var(--purple-900);
+  transform: scale(0.98);
+}
+
+.mobile-menu-toggle:active {
+  background: var(--purple-100);
+  transform: scale(0.96);
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* ============================================================================
@@ -301,7 +417,7 @@ body {
 .footer-social-btn {
   color: var(--sc-ink);
   opacity: 0.75;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s var(--sc-ease-editorial), color 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -310,7 +426,12 @@ body {
 .footer-social-btn:hover {
   opacity: 1;
   transform: translateY(-2px);
-  color: var(--lakers-purple);
+  color: var(--purple-700);
+}
+
+.footer-social-btn:active {
+  transform: scale(0.94);
+  color: var(--purple-900);
 }
 
 .footer-nav-three-cols {
@@ -352,13 +473,17 @@ body {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--sc-line);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
   display: inline-block;
 }
 
 .footer-text-link:hover {
-  color: var(--lakers-purple);
-  text-decoration-color: var(--lakers-purple);
+  color: var(--purple-700);
+  text-decoration-color: var(--purple-700);
+}
+
+.footer-text-link:active {
+  color: var(--purple-900);
 }
 
 .footer-bottom-strip {
@@ -386,7 +511,7 @@ body {
 }
 
 .footer-legal-menu a:hover {
-  color: var(--sc-ink);
+  color: var(--purple-700);
   text-decoration: underline;
 }
 

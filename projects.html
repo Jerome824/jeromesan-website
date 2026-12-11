@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="scrollcraft.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=2">
   
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,9 +20,10 @@
 
     /* Page Header */
     .page-hero { padding: 150px 0 60px 0; border-bottom: 1px solid var(--sc-line); }
-    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-accent); margin-bottom: 1.2rem; font-weight: 600; }
+    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); margin-bottom: 1.2rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .page-kicker::before { content: ""; width: 18px; height: 1px; background: var(--lakers-gold); }
     .page-title { font-family: var(--sc-font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.5rem; }
-    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 300; max-width: 780px; line-height: 1.6; }
+    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 400; max-width: 65ch; line-height: 1.65; }
 
     /* Content Layout */
     .projects-content { padding: clamp(4rem, 7vw, 6rem) 0; }
@@ -37,18 +38,18 @@
       border-radius: 10px;
       padding: clamp(2rem, 3.5vw, 2.8rem);
       margin-bottom: 2rem;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.02);
+      transition: transform 0.25s var(--sc-ease-editorial), border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--sc-shadow-sm);
       position: relative;
     }
     .paper-card:hover {
-      border-color: var(--lakers-purple);
-      box-shadow: 0 10px 30px rgba(70, 29, 110, 0.08);
+      border-color: var(--sc-line-heavy);
+      box-shadow: var(--sc-shadow-md);
       transform: translateY(-2px);
     }
 
     .paper-badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 8px; }
-    .paper-type-badge { font-family: var(--sc-font-mono); font-size: 0.72rem; padding: 4px 10px; background: rgba(70, 29, 110, 0.08); color: var(--lakers-purple); border-radius: 4px; font-weight: 600; }
+    .paper-type-badge { font-family: var(--sc-font-mono); font-size: 0.72rem; padding: 4px 10px; background: var(--sc-surface-alt); color: var(--sc-ink-soft); border: 1px solid var(--sc-line); border-radius: 4px; font-weight: 600; }
     .paper-journal-tag { font-family: var(--sc-font-mono); font-size: 0.74rem; color: var(--sc-accent); font-weight: 600; }
 
     .paper-cn-title { font-size: 1.35rem; font-weight: 600; color: var(--sc-ink); margin-bottom: 0.5rem; line-height: 1.4; }
@@ -63,20 +64,25 @@
       gap: 8px;
       margin-top: 1.4rem;
       padding: 10px 20px;
-      background: rgba(70, 29, 110, 0.06);
-      border: 1.5px solid rgba(70, 29, 110, 0.3);
-      border-radius: 8px;
+      background: var(--purple-50);
+      border: 1.5px solid var(--purple-200);
+      border-radius: 9999px;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--lakers-purple);
+      color: var(--purple-700);
       text-decoration: none;
-      transition: all 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--sc-ease-editorial), box-shadow 0.2s ease;
     }
     .paper-action-btn:hover {
-      background: var(--lakers-purple);
-      color: #FFFFFF;
+      background: var(--purple-800);
+      border-color: var(--purple-800);
+      color: var(--lakers-gold);
       transform: translateX(4px);
-      box-shadow: 0 4px 14px rgba(70, 29, 110, 0.25);
+      box-shadow: var(--sc-shadow-md);
+    }
+    .paper-action-btn:active {
+      background: var(--purple-900);
+      transform: scale(0.98);
     }
     .paper-thumb-preview {
       margin-top: 1.2rem;
@@ -110,10 +116,10 @@
       gap: 1rem;
       transition: border-color 0.2s ease;
     }
-    .timeline-card:hover { border-color: var(--lakers-purple); }
+    .timeline-card:hover { border-color: var(--sc-line-heavy); box-shadow: var(--sc-shadow-sm); }
     .timeline-main h4 { font-size: 1.15rem; font-weight: 600; color: var(--sc-ink); margin-bottom: 0.4rem; }
     .timeline-main p { font-size: 0.92rem; color: var(--sc-ink-soft); }
-    .timeline-year { font-family: var(--sc-font-mono); font-size: 0.95rem; font-weight: 600; color: var(--lakers-purple); background: var(--sc-surface-alt); padding: 6px 14px; border-radius: 99px; }
+    .timeline-year { font-family: var(--sc-font-mono); font-size: 0.92rem; font-weight: 600; color: var(--sc-ink-soft); background: var(--sc-surface-alt); border: 1px solid var(--sc-line); padding: 6px 14px; border-radius: 99px; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>

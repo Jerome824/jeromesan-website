@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="scrollcraft.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=2">
   
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,36 +20,40 @@
 
     /* Page Header */
     .page-hero { padding: 150px 0 60px 0; border-bottom: 1px solid var(--sc-line); }
-    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--lakers-purple); margin-bottom: 1.2rem; font-weight: 600; }
+    .page-kicker { font-family: var(--sc-font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); margin-bottom: 1.2rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .page-kicker::before { content: ""; width: 18px; height: 1px; background: var(--lakers-gold); }
     .page-title { font-family: var(--sc-font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.5rem; }
-    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 300; max-width: 780px; line-height: 1.6; }
+    .page-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--sc-ink-soft); font-weight: 400; max-width: 65ch; line-height: 1.65; }
 
     /* Blog Articles Grid */
     .blog-section { padding: clamp(4rem, 7vw, 6rem) 0; }
     .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.2rem; }
-    .blog-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 2.4rem; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease; }
-    .blog-card:hover { transform: translateY(-4px); border-color: var(--lakers-purple); box-shadow: 0 12px 28px rgba(70, 29, 110, 0.08); }
+    .blog-card { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 2.4rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--sc-shadow-sm); transition: transform 0.25s var(--sc-ease-editorial), border-color 0.25s ease, box-shadow 0.25s ease; }
+    .blog-card:hover { transform: translateY(-4px); border-color: var(--purple-700); box-shadow: var(--sc-shadow-md); }
+    .blog-card:active { transform: translateY(-1px) scale(0.99); }
     
-    .blog-category-tag { font-family: var(--sc-font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 1.2rem; }
+    .blog-category-tag { font-family: var(--sc-font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 1.2rem; }
     .blog-card-title { font-family: var(--sc-font-display); font-size: 1.7rem; font-weight: 500; color: var(--sc-ink); margin-bottom: 1rem; line-height: 1.25; }
     .blog-card-excerpt { font-size: 0.95rem; color: var(--sc-ink-soft); line-height: 1.65; margin-bottom: 1.8rem; }
-    .blog-card-meta { font-family: var(--sc-font-mono); font-size: 0.74rem; color: var(--sc-ink-faint); padding-top: 1.2rem; border-top: 1px solid var(--sc-line); display: flex; justify-content: space-between; }
+    .blog-card-meta { font-family: var(--sc-font-mono); font-size: 0.74rem; color: var(--sc-ink-faint); padding-top: 1.2rem; border-top: 1px solid var(--sc-line); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 
     /* Notion Dispatches Direct Feed */
     .dispatches-block { margin-bottom: 4.5rem; padding-bottom: 3.5rem; border-bottom: 1px solid var(--sc-line); }
     .dispatches-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem; }
-    .dispatches-kicker { font-family: var(--sc-font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 0.45rem; }
+    .dispatches-kicker { font-family: var(--sc-font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 0.45rem; }
     .dispatches-heading { font-family: var(--sc-font-display); font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 500; color: var(--sc-ink); line-height: 1.2; }
-    .dispatches-all-link { font-family: var(--sc-font-mono); font-size: 0.8rem; font-weight: 600; color: var(--lakers-purple); text-decoration: none; border-bottom: 1.5px solid var(--lakers-gold); padding-bottom: 2px; transition: opacity 0.2s ease; }
-    .dispatches-all-link:hover { opacity: 0.75; }
+    .dispatches-all-link { font-family: var(--sc-font-mono); font-size: 0.8rem; font-weight: 600; color: var(--purple-700); text-decoration: none; border-bottom: 1.5px solid var(--lakers-gold); padding-bottom: 2px; transition: color 0.2s ease, opacity 0.2s ease; }
+    .dispatches-all-link:hover { color: var(--purple-800); opacity: 0.85; }
+    .dispatches-all-link:active { color: var(--purple-900); }
     .dispatches-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-    .dispatch-row { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 1.45rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; text-decoration: none; color: inherit; transition: all 0.25s ease; }
-    .dispatch-row:hover { transform: translateY(-3px); border-color: var(--lakers-purple); box-shadow: 0 10px 24px rgba(70, 29, 110, 0.07); }
-    .dispatch-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-family: var(--sc-font-mono); font-size: 0.72rem; color: var(--sc-ink-faint); }
-    .dispatch-cat { color: var(--lakers-purple); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .dispatch-row { background: var(--sc-surface); border: 1px solid var(--sc-line); border-radius: 8px; padding: 1.45rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; text-decoration: none; color: inherit; box-shadow: var(--sc-shadow-xs); transition: transform 0.24s var(--sc-ease-editorial), border-color 0.24s ease, box-shadow 0.24s ease; }
+    .dispatch-row:hover { transform: translateY(-3px); border-color: var(--purple-700); box-shadow: var(--sc-shadow-md); }
+    .dispatch-row:active { transform: translateY(-1px) scale(0.99); border-color: var(--purple-800); }
+    .dispatch-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-family: var(--sc-font-mono); font-size: 0.72rem; color: var(--sc-ink-faint); font-variant-numeric: tabular-nums; }
+    .dispatch-cat { color: var(--sc-ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
     .dispatch-title { font-family: var(--sc-font-display); font-size: 1.25rem; font-weight: 500; color: var(--sc-ink); line-height: 1.3; margin: 0; }
     .dispatch-summary { font-size: 0.88rem; color: var(--sc-ink-soft); line-height: 1.55; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .dispatch-cta { font-family: var(--sc-font-mono); font-size: 0.74rem; font-weight: 600; color: var(--lakers-purple); display: inline-flex; align-items: center; gap: 0.35rem; }
+    .dispatch-cta { font-family: var(--sc-font-mono); font-size: 0.74rem; font-weight: 600; color: var(--purple-700); display: inline-flex; align-items: center; gap: 0.35rem; }
     .section-divider-label { font-family: var(--sc-font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sc-ink-muted); font-weight: 600; margin-bottom: 1.8rem; }
   </style>
 </head>
@@ -135,7 +139,7 @@
         </p>
 
         <!-- NotionNext Integration Banner -->
-        <div style="background: var(--sc-surface); border: 1px solid var(--sc-line); border-left: 4px solid var(--lakers-purple); border-radius: 8px; padding: 1.8rem 2rem; margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.2rem; box-shadow: 0 4px 18px rgba(0,0,0,0.02);">
+        <div style="background: var(--sc-surface); border: 1px solid var(--sc-line); border-left: 4px solid var(--purple-700); border-radius: 8px; padding: 1.8rem 2rem; margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.2rem; box-shadow: var(--sc-shadow-sm);">
           <div>
             <div style="font-family: var(--sc-font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lakers-purple); font-weight: 600; margin-bottom: 0.35rem;">
               Headless Notion CMS · Live Deployment
