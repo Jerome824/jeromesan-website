@@ -170,6 +170,7 @@
       else if (href === 'index.html#the-creed' || href === '#the-creed') setText(a, lang, '曼巴精神');
       else if (href.indexOf('github.com') !== -1) setText(a, lang, 'GitHub');
       else if (href.indexOf('linkedin.com') !== -1) setText(a, lang, '领英 LinkedIn');
+      else if (href.indexOf('mailto:') === 0) setText(a, lang, 'Email');
     });
 
     var legalLinks = document.querySelectorAll('.footer-legal-menu a');
@@ -440,10 +441,10 @@
 
     var banner = document.querySelector('.page-hero .container > div:last-child');
     if (banner) {
-      setText(banner.querySelector('div > div'), lang, 'Notion 无头内容库 · 实时部署');
-      setText(banner.querySelector('h3'), lang, '在 NotionNext 持续写作与更新');
-      setText(banner.querySelector('p'), lang, '所有长篇随笔、读书笔记、公众号归档与科研感想均在 Notion 撰写，并通过 Vercel 上的 NotionNext 实时发布。');
-      setText(banner.querySelector('a'), lang, '打开 Notion 独立博客 ↗');
+      setText(banner.querySelector('div > div'), lang, 'JeromeBlog · 完整文章库');
+      setText(banner.querySelector('h3'), lang, '前往独立博客探索更多');
+      setText(banner.querySelector('p'), lang, '想看更完整的长篇随笔、英文书评、旅途见闻与日常思考？欢迎直接进入我的独立博客，自由翻阅全部文章。');
+      setText(banner.querySelector('a'), lang, '访问 JeromeBlog ↗');
     }
 
     var dispHead = document.querySelector('.dispatches-header');
