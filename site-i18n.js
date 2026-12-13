@@ -441,7 +441,7 @@
 
     var banner = document.querySelector('.page-hero .container > div:last-child');
     if (banner) {
-      setText(banner.querySelector('div > div'), lang, 'JeromeBlog · 完整文章库');
+      setText(banner.querySelector('.blog-banner-kicker'), lang, 'JeromeBlog · 完整文章库');
       setText(banner.querySelector('h3'), lang, '前往独立博客探索更多');
       setText(banner.querySelector('p'), lang, '想看更完整的长篇随笔、英文书评、旅途见闻与日常思考？欢迎直接进入我的独立博客，自由翻阅全部文章。');
       setText(banner.querySelector('a'), lang, '访问 JeromeBlog ↗');
