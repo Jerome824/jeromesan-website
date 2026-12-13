@@ -241,8 +241,8 @@ table, .tabular-nums {
 }
 
 .brand-mini-mark {
-  width: 27px;
-  height: 27px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   display: block;
 }
