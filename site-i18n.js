@@ -165,11 +165,11 @@
       else if (href === 'projects.html') setText(a, lang, '科研论文与项目');
       else if (href === 'topics.html' || href === 'topics.html?lang=zh') setText(a, lang, '9 大主题专栏 (Topics)');
       else if (href === 'contact.html') setText(a, lang, '联系与交流');
-      else if (href === 'https://jerome824.vercel.app/') setText(a, lang, 'Notion 独立博客 ↗');
+      else if (href === 'https://jerome824.vercel.app/') setText(a, lang, 'Notion 独立博客');
       else if (href === 'blog.html') setText(a, lang, '精选随笔长文');
       else if (href === 'index.html#the-creed' || href === '#the-creed') setText(a, lang, '曼巴精神');
-      else if (href.indexOf('github.com') !== -1) setText(a, lang, 'GitHub ↗');
-      else if (href.indexOf('linkedin.com') !== -1) setText(a, lang, '领英 LinkedIn ↗');
+      else if (href.indexOf('github.com') !== -1) setText(a, lang, 'GitHub');
+      else if (href.indexOf('linkedin.com') !== -1) setText(a, lang, '领英 LinkedIn');
     });
 
     var legalLinks = document.querySelectorAll('.footer-legal-menu a');
@@ -182,7 +182,7 @@
 
   function applyIndex(lang) {
     if (lang === 'zh') {
-      document.title = '刘心宇 (Jerome Lau) · 动力工程研究者与观察者';
+      document.title = 'Jerome Lau · 不停向前';
     } else if (!document.body.dataset.origTitle) {
       document.body.dataset.origTitle = document.title;
     } else {
@@ -222,16 +222,16 @@
     if (kobeCap[0]) setText(kobeCap[0], lang, 'BE KOBE · 明石海峡大桥暮色');
     if (kobeCap[1]) setText(kobeCap[1], lang, '日本 · 神户');
     setText(document.querySelector('#the-creed .tribute-author span'), lang, '科比·布莱恩特 Kobe Bryant (1978 – 2020)');
-    setText(document.querySelector('#the-creed .tribute-subtext'), lang, '将其作为科研求索与日常自律中静水深流的精神罗盘。');
+    setText(document.querySelector('#the-creed .tribute-subtext'), lang, '将其作为人生中静水深流的日常罗盘，也是时刻自省的警醒。');
     setText(document.querySelector('#the-creed .tribute-quote-gigi'), lang, '“当你觉得自己做不到的时候，想想康大。” — Gianna Bryant');
 
     // Act 3 Research
-    setText(document.querySelector('#research .editorial-kicker'), lang, '核心科研探索 · The Peak');
+    setText(document.querySelector('#research .editorial-kicker'), lang, '核心科研');
     setText(document.querySelector('#research .peak-title'), lang, '弥合全球碳排放鸿沟');
     setText(
       document.querySelector('#research .peak-desc'),
       lang,
-      '以真实环境热力学为基石，贯通多尺度可持续性评价。将工程负排放技术（E-NETs）与直接空气碳捕集（DAC）置于时变气象波动、全生命周期碳真实性与多维目标权衡之中。'
+      '直面这个世纪最具挑战性的气候命题，光有愿景远远不够，更需要经得起检验的热力学诚实。从大气中的痕量分子捕集到行星尺度的剩余碳预算，我的研究将直接空气碳捕集（DAC）与工程负排放技术（E-NETs）锚定在真实的气象波动、全生命周期碳核算与多尺度可持续权衡之中。'
     );
     var engCards = document.querySelectorAll('#research .engineering-card');
     if (engCards[0]) {
@@ -306,8 +306,8 @@
       '高度敏锐与专注热忱并存——运动、音乐、规则博弈与旷野独行如何持续反哺日常科研自律。'
     );
     var specZh = [
-      { tag0: '维度 01', tag1: '结构与美学', title: '球鞋文化 (Sneakers)', desc: '从工程视角欣赏鞋履构架中的工业编织、缓震材料力学与文化叙事碰撞。', foot: 'Kobe Prelude Pack · 设计脉络 · 传承' },
-      { tag0: '维度 02', tag1: '心流与专注', title: '篮球运动 (Basketball)', desc: '把球场当作检验空间几何、出手节奏以及在压力下千次重复打磨的实体实验室。', foot: '曼巴心力 · 抛物线 · 专注' },
+      { tag0: '维度 01', tag1: '结构与美学', title: '球鞋文化 (Sneakers)', desc: '不只是球鞋本身，更着迷于鞋型设计语言、配色背后的灵感故事、日常穿搭美学与沉淀其中的街头文化。', foot: 'Kobe Prelude Pack · 设计灵感 · 穿搭文化' },
+      { tag0: '维度 02', tag1: '心流与专注', title: '篮球运动 (Basketball)', desc: '不止于球场上的奔跑与出手，更着迷于球员的传奇故事、竞技精神、战术博弈的精妙，以及观赏高水平比赛的纯粹震撼。', foot: '球员故事 · 曼巴精神 · 战术博弈' },
       { tag0: '维度 03', tag1: '纯粹共鸣', title: '摇滚音乐 (Rock Music)', desc: '模拟失真音色、强烈鼓点与电声力量，为安静深沉的理性思考提供情绪出口。', foot: 'Linkin Park · 现场失真 · 宣泄共鸣' },
       { tag0: '维度 04', tag1: '独行远望', title: '独行旅途 (Travel)', desc: '在异国街巷与陌生山川之间保持清醒与好奇，收集人文与自然交汇处的安静切片。', foot: '布罗莫火山 · 日出地平线' },
       { tag0: '维度 05', tag1: '规则博弈', title: '电子游戏 (Video Games)', desc: '沉浸在规则精密的虚拟世界中，体会叙事构建、复杂系统与高自由度探索的乐趣。', foot: '巫师 3 · 世界构建 · 沉浸体验' },
@@ -333,14 +333,14 @@
 
     var h2s = document.querySelectorAll('.prose h2');
     if (h2s[0]) setText(h2s[0], lang, '1. 个人简介与性格底色');
-    if (h2s[1]) setText(h2s[1], lang, '2. 研究领域与工程方向');
+    if (h2s[1]) setText(h2s[1], lang, '2. 研究领域');
     if (h2s[2]) setText(h2s[2], lang, '3. 工程技能与科研工具链');
 
     var ps = document.querySelectorAll('.prose > p');
-    if (ps[0]) setHtml(ps[0], lang, '我是 <b>Jerome Lau（刘心宇）</b>。本质上我是一名内向者，高度认同 <b>高敏感人群（HSP）</b> 与 <b>INFJ</b> 的认知原型。在一个崇尚喧嚣与速度的世界里，高敏感让我能捕捉细微的参数偏移，也更在意工程技术背后真正的人文后果。');
-    if (ps[1]) setText(ps[1], lang, '作为一名工科里的 INFJ，我很少把技术问题仅仅当成算式拼图，而是当作系统性的使命来思考——看重安静专注的深度工作块与整体逻辑自洽，而非表面的速度。');
+    if (ps[0]) setHtml(ps[0], lang, '你好，我是 <b>Jerome Lau（刘心宇）</b>，一个兼具 <b>高敏感（HSP）</b> 与 <b>INFJ</b> 人格的话痨。生活中我更偏爱在独处中恢复能量；过去我常常受困于性格与环境的错位，感到格格不入、陷入过度内耗。但或许正是在这个信息过载与高速发展的时代，这份特质反而让我能捕捉细腻的情感，沉下来做更深层的思考，去探索人与文化。');
+    if (ps[1]) setText(ps[1], lang, '生活中，旅行与摇滚乐是我的灵丹妙药——它们让我真正迎接真实的自我，敞开心扉、打开双眼去感受世界、去交流、去共情。精神与健康上的富足是多少钱都换不来的财富，我希望能尽自己所能，不断提升自己，去帮助我能接触到的世界。');
     if (ps[2]) setHtml(ps[2], lang, '目前我是 <b>动力工程</b> 专业三年级研究生，主要研究方向为 <b>直接空气碳捕集（DAC）</b> 技术与全链条 <b>生命周期评价（LCA）</b>。');
-    if (ps[3]) setText(ps[3], lang, '具体而言，我重点关注固体吸附式 DAC 系统在波动气象边界下的动态响应规律，探索热泵耦合热解吸过程中的节能优化边界；同时结合 LCA 方法扣除上游电力碳排放与材料隐含代价，严谨评估负排放技术真正的净碳移除效能。');
+    if (ps[3]) setText(ps[3], lang, '具体而言，我重点关注固体吸附式 DAC 系统在波动气象边界下的动态响应规律，以及当综合考量系统经济性与环境影响时的性能表现，例如严谨评估负排放技术真正的净碳移除效能。');
     if (ps[4]) setText(ps[4], lang, '日常用于碳核算、动态系统建模、数据处理与科研制图的软件栈：');
 
     setText(document.querySelector('.prose figcaption span:first-child'), lang, '日本京都 · 三千院（Sanzen-in） · 静思时刻');
@@ -373,8 +373,8 @@
     setText(document.querySelector('.interests-quote-text'), lang, '“专注的信念同样贯穿于球场、山路与深夜桌前。”');
 
     var hobbyZh = [
-      { badge: '文化与结构', title: '球鞋 (Sneakers)', desc: 'Kobe 3 Gigi —— 立体华夫棱格鞋面、碳纤维抗扭支撑与致敬工艺细节。' },
-      { badge: '节奏与驱动', title: '篮球 (Basketball)', desc: '球场空间几何、投篮抛物线，以及在安静时刻靠千百次刻意重复打磨出的曼巴律动。' },
+      { badge: '文化与结构', title: '球鞋 (Sneakers)', desc: 'Kobe 3 Gigi —— 从鞋型设计、配色灵感与日常穿搭出发，品味每双球鞋背后沉淀的文化与故事。' },
+      { badge: '节奏与驱动', title: '篮球 (Basketball)', desc: '不止于篮球运动本身，更着迷于球员的成长故事、曼巴精神、赛场战术打法与观赏巅峰对决的纯粹震撼。' },
       { badge: '声浪共鸣', title: '摇滚现场 (Rock Music)', desc: '黑胶唱片墙、失真吉他与驱动全场的贝斯线，用直接的声波情绪消解理性疲劳。' },
       { badge: '虚拟世界', title: '电子游戏 (Video Games)', desc: '宏大的开放世界叙事、鲜活的规则沙盒，以及在另一个世界里高自由度沉浸探索的乐趣。' },
       { badge: '旷野徒步', title: '火山探险 (Ijen)', desc: '凌晨徒步穿越东爪哇崎岖火山脊，在硫磺蓝火与碧绿火山湖畔感受地球尺度。' },
@@ -404,6 +404,12 @@
     var badges = document.querySelectorAll('.paper-type-badge');
     if (badges[0]) setText(badges[0], lang, '期刊论文 · 2026');
     if (badges[1]) setText(badges[1], lang, '期刊论文 · 2026');
+    var kws = document.querySelectorAll('.paper-keywords');
+    if (kws[0]) setText(kws[0], lang, '关键词：负排放技术 · 碳移除 · 碳捕集 · 生物炭 · 可持续性 · 综合评价');
+    if (kws[1]) setText(kws[1], lang, '关键词：直接空气碳捕集 · 负排放技术 · 气象影响 · 动态模拟 · 技术经济评估');
+    var sums = document.querySelectorAll('.paper-summary');
+    if (sums[0]) setText(sums[0], lang, '系统梳理工程负排放技术（E-NETs，包含 DACCS、BECCS 与生物炭）在热力学、环境学、生态学、社会学与经济学 5 个维度的可持续性评价方法及指标体系，突破传统单一维度范式，建立适配微观、中观与宏观多尺度特征的综合评价新框架。');
+    if (sums[1]) setText(sums[1], lang, '构建考虑气象波动的蒸汽辅助真空变温吸附（SA-TVSA）DAC 动态系统模型，选取西宁、成都、兰州和贵阳四个典型气候区进行案例评估。揭示干冷与低碳能源结构的协同机制：西宁达成最低 1,042.6 $/t CO₂ 捕集成本与 70.61% 碳捕集效率；而高湿高碳电网区域碳捕集效率转负，明确了按实际工况选址的必要性。');
     var btns = document.querySelectorAll('.paper-action-btn span:first-child');
     if (btns[0]) setText(btns[0], lang, '查看中英文摘要与多尺度评价图');
     if (btns[1]) setText(btns[1], lang, '查看中英文摘要与动态系统流程图');
@@ -451,12 +457,12 @@
     setText(document.querySelector('.section-divider-label'), lang, '文化频率 · 生活维度卡片');
 
     var cardZh = [
-      { tag: '球鞋 · 结构美学', title: '足部建筑的几何美学', desc: '用工程视角拆解战靴：飞线编织张力、双密度缓震材料与抗扭碳板如何呼应悬索桥力学。', meta: '随笔 · 6 分钟' },
-      { tag: '篮球 · 心流信念', title: '重复、节奏与曼巴标准', desc: '把篮球视为肌肉记忆与情绪沉静的训练场——为什么科比对细节机械极致的追求是独立研究的底色。', meta: '理念 · 5 分钟' },
-      { tag: '摇滚 · 声学现场', title: '模拟失真作为情绪的出口', desc: '高敏感大脑同样需要纯粹的声浪力量：电子管失真、重低音贝斯线与摇滚如何清空过度思虑的疲劳。', meta: '声学 · 4 分钟' },
-      { tag: '旅行 · 步履之间', title: '漫步日本：从东京塔到富士山', desc: '轻装独行、保持冷静旁观，在天气与山色徐徐展开的旅途中，重新与远方建立真实的连接。', meta: '游记 · 7 分钟' },
-      { tag: '游戏 · 规则系统', title: '精密规则虚拟世界中的涌现逻辑', desc: '像《无畏契约》这样的战术射击游戏如何锤炼系统思维：技能经济管理、瞬时空间协作与高压决策。', meta: '系统 · 5 分钟' },
-      { tag: '探险 · 无人旷野', title: '孤独的前线：从布罗莫到宜珍', desc: '在黎明前的高海拔火山脊检验体能与心智。原生地貌总能提醒工科研究者保持敬畏与谦卑准备。', meta: '远征 · 6 分钟' }
+      { tag: '球鞋 · 街头文化', title: '球鞋文化', desc: '不只是球鞋本身，更聚焦鞋型设计、配色背后的灵感故事、日常穿搭美学与沉淀其中的街头文化。', meta: '主题 01 · 文化', cta: '浏览标签 ↗' },
+      { tag: '思考 · 生活', title: '个人思考与生活阅历', desc: '记录成长转折点的诚实随笔——梳理内在边界、跳出零和评分，在日常阅历中沉淀清醒的自我认知。', meta: '主题 02 · 思辨', cta: '浏览标签 ↗' },
+      { tag: '摇滚 · 声学现场', title: '模拟失真作为情绪的出口', desc: '高敏感大脑同样需要纯粹的声浪力量——从 Linkin Park、Coldplay 现场到大阪摇滚小酒吧的情绪共鸣。', meta: '主题 03 · 音乐', cta: '浏览标签 ↗' },
+      { tag: '旅行 · 城市漫游', title: '漫步日本：从东京塔到富士山', desc: '在城市街巷、东京塔光影与不期而遇的温暖之间慢慢行走，记录人文与远方交汇处的真实切片。', meta: '主题 04 · 日本', cta: '浏览标签 ↗' },
+      { tag: '学习 · 成长', title: '终身学习', desc: '读完 30 余本英文原版书、用工程化系统对抗完美主义，把好奇心与持续迭代练成一生的复利习惯。', meta: '主题 05 · 学习', cta: '浏览笔记 ↗' },
+      { tag: '探索 · 边界', title: '探索世界 · Never Stop Exploring', desc: '走出熟悉边界，奔赴火山日出、跨洲新友与陌生旷野——把人生最宝贵的回忆留在探索的路上。', meta: '主题 06 · 探索', cta: '浏览标签 ↗' }
     ];
     document.querySelectorAll('.blog-grid .blog-card').forEach(function (card, idx) {
       var c = cardZh[idx];
@@ -465,7 +471,7 @@
       setText(card.querySelector('.blog-card-title'), lang, c.title);
       setText(card.querySelector('.blog-card-excerpt'), lang, c.desc);
       setText(card.querySelector('.blog-card-meta span'), lang, c.meta);
-      setText(card.querySelector('.blog-card-meta a'), lang, '在 Notion 阅读 ↗');
+      setText(card.querySelector('.blog-card-meta a'), lang, c.cta);
     });
   }
 
