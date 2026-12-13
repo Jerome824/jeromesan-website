@@ -1,7 +1,7 @@
 ---
-version: alpha
+version: 1.0
 name: Jerome Lau Editorial System
-description: Warm editorial monograph meets Lakers purple-and-gold discipline (60-30-10 ratio, Purple 50–950 scale, 5-state interactions, and tabular/balanced typography) — shared visual identity for Jerome Lau's personal portfolio (jeromelau.vercel.app) and NotionNext blog (JeromeBlog / jerome824.vercel.app).
+description: Warm editorial monograph meets Lakers purple-and-gold discipline (60-30-10 ratio, Purple 50–950 scale, JL v6 symbolic brand identity, 5-state interactions, zero-reload horizontal shelves, and tabular/balanced typography) — shared visual identity for Jerome Lau's personal portfolio (jeromelau.vercel.app) and NotionNext blog (JeromeBlog / jerome824.vercel.app).
 ---
 
 ## Overview
@@ -36,6 +36,9 @@ colors:
   purple-950: "#160726"
   secondary: "#FDB927"
   secondary-deep: "#B45309"
+  brand-mark-purple: "#552583"
+  brand-mark-amber: "#B87B00"
+  brand-mark-meteor: "#9A72C4"
   tertiary: "#264639"
   alpine-indigo: "#274D6E"
   canvas: "#FAF7F2"
@@ -61,7 +64,7 @@ The palette implements **60-30-10 restraint**, a unified **Purple 50–950 tonal
 - **30% Secondary Neutrals (`{colors.ink}`, `{colors.ink-soft}`, `{colors.ink-muted}`, `{colors.surface-alt}`, `{colors.footer-bg}`, `{colors.line}`):** Warm ink (`#1B1917`, 16.4:1 on canvas), secondary prose (`#635F56`, 5.95:1), and accessible metadata (`#726C62`, 4.87:1 — never legacy `#989284`). **Non-clickable decorative kickers, numbered labels, and eyebrows use these warm neutrals rather than interactive purple.**
 - **10% Lakers Purple & Gold (9% Purple Scale + 1% Gold):**
   - **Purple 50–950 (`{colors.purple-50}`..`{colors.purple-950}`):** Replaces all ad-hoc purple variants (`#2A1042`, `#30134C`, `#351454`, `#572488`, `#5A278C`, `#5c2a8c`, `#6f35a8`). Soft surface tints use `purple-50` (`#F7F3FB`) / `purple-100` (`#ECE3F5`); default primary actions use `purple-700` (`#461D6E`, 12.64:1 with white); hover shifts one step to `purple-800` (`#341553`); pressed (`:active`) shifts to `purple-900` (`#230D3A`).
-  - **Gold (`{colors.secondary}` `#FDB927`):** Strictly 1% accent — `2px` nav underlines, `3px` progress indicator, borders, and high-contrast text on `purple-700`/`800`/`900` (7.31:1–10.21:1) or `ink` (10.14:1). On light paper, amber text highlights use `{colors.secondary-deep}` (`#B45309`, 4.7:1).
+  - **Gold (`{colors.secondary}` `#FDB927`):** Strictly 1% accent — `2px` nav underlines, `3px` progress indicator, borders, and high-contrast highlights on dark surfaces (`purple-700`/`800`/`900`, `#0E0D12`, or `ink`). On light warm-paper surfaces, editorial amber text uses `{colors.secondary-deep}` (`#B45309`, 4.7:1) and brand-mark gold iconography uses `{colors.brand-mark-amber}` (`#B87B00`, ~3.45:1) paired with `{colors.brand-mark-purple}` (`#552583`) so icons stay crisp on white and light browser tabs.
 - **Domain Accents:** `{colors.tertiary}` (`#264639`, Deep Evergreen) and `{colors.alpine-indigo}` (`#274D6E`, Fuji Indigo) appear solely as restrained semantic badges (DAC/LCA and Travel), never competing with primary clickable purple.
 - **Tuned Blog Dark Mode (`matery` `.dark`):** Never simply invert light mode or place high-saturation `#FDB927` glare on `#0E0D12`. Use `{colors.dark-canvas}` (`#0E0D12`), `{colors.dark-surface}` (`#16141C`), `{colors.dark-line}` (`#2A2633`), `{colors.dark-ink}` (`#E7E5E4`, 15.42:1), `{colors.dark-ink-soft}` (`#A8A29E`, 7.23:1), lightened `{colors.dark-purple}` (`#C49BF2`, 8.59:1), and desaturated `{colors.dark-gold}` (`#EAB949`, 10.63:1).
 
@@ -110,28 +113,40 @@ typography:
     fontSize: 12px
     fontWeight: "600"
     lineHeight: 1.2
-    letterSpacing: 0.12em
+    letterSpacing: 0.10em
   brand-sig:
-    fontFamily: "Caveat, cursive"
-    fontSize: 34px
-    fontWeight: "700"
+    fontFamily: "Permanent Marker, cursive"
+    fontSize: 24px
+    fontWeight: "400"
     lineHeight: 1.0
-    letterSpacing: 0em
+    letterSpacing: 0.01em
   brand-sans:
-    fontFamily: "Plus Jakarta Sans, Noto Sans SC, sans-serif"
+    fontFamily: "Oswald, sans-serif"
     fontSize: 13px
     fontWeight: "700"
     lineHeight: 1.0
-    letterSpacing: 0.16em
+    letterSpacing: 0.18em
 ```
 
-Four purposeful font families carry distinct editorial roles with strict weight and typographic discipline:
+Five purposeful font families carry distinct editorial roles with strict modular sizing (`1rem` body minimum) and typographic discipline:
 
-- **Three Core Weights (`400 / 500–600 / 700`):** Body and lead paragraphs use crisp `400` Regular (never weak `300` on light paper); labels and interactive UI use `500–600`; strong headings and `.sig-sans` use `700` (never unloaded `800`).
+- **Three Core Weights (`400 / 500–600 / 700`):** Body and lead paragraphs use crisp `400` Regular (never weak `300` on light paper); labels and interactive UI use `500–600`; strong headings and condensed wordmark tags use `700` (never unloaded `800`).
 - **Editorial Serif (`Newsreader` + `Noto Serif SC`):** Headlines (`h1`, `h2`, `.editorial-display`) with `font-optical-sizing: auto` and `text-wrap: balance` to eliminate single-word widows.
-- **Humanist Sans (`Plus Jakarta Sans` + `Noto Sans SC`):** Body prose constrained to a comfortable **`45–75ch` (`max-width: 65ch`) measure**, left-aligned (`text-align: left`, never `justify` on web abstracts), with `text-wrap: pretty`.
-- **Technical Monospace (`JetBrains Mono`):** Kickers, dates, DOIs, counters, and tables using `font-variant-numeric: tabular-nums` so columns align cleanly.
-- **Hanging Punctuation & Signature Script:** `blockquote` enables `hanging-punctuation: first allow-end`; `Caveat` is reserved strictly for the handwritten `Jerome` mark.
+- **Humanist Sans (`Plus Jakarta Sans` + `Noto Sans SC`):** Body prose constrained to a comfortable **`45–75ch` (`max-width: 65ch`) measure**, left-aligned (`text-align: left`, never `justify` on web abstracts), with `text-wrap: pretty` and Sentence-case CTAs (e.g., `Send message`).
+- **Technical Monospace (`JetBrains Mono`):** Kickers, dates, DOIs, counters, and tables using `font-variant-numeric: tabular-nums` and disciplined `0.10em` caps tracking so columns align cleanly.
+- **Hanging Punctuation & Rock-Editorial Wordmark Lockup (W3):** `blockquote` enables `hanging-punctuation: first allow-end`; **`Permanent Marker`** (`Jerome`) paired with uppercase condensed **`Oswald`** (`LAU` on portfolio / `BLOG` on blog) expresses rock-inspired freedom while staying anchored beside the `32×32px` `JL v6` icon.
+
+## Brand Identity & Symbolic Mark (`JL v6`)
+
+A two-tier responsive identity unites inner depth with outer rock-and-exploration energy:
+
+- **Scalable Primary SVG (`JL v6 · Meteor Polaris + Kobe 4`, `viewBox="0 0 120 120"`, `32×32px` navbar/footer lockup):**
+  1. **Shared `15°` Slanted Spine → Acoustic Guitar Neck:** Pointed hexagonal headstock, 3×2 tuning pegs, nut gap, and 5 parallel segmented fretboard blocks.
+  2. **Bottom-Left `J` Hook → Heart:** Flowing purple open heart loop cradling a centered, plump Burnished Amber Gold inner heart.
+  3. **Bottom-Right `L` Foot → Unbranded Kobe 4 Low-Top:** Aerodynamic low-top basketball sneaker silhouette with Flywire rib accents and gold midsole line (**strictly zero Nike Swoosh or third-party marks**).
+  4. **Upper-Right Sky → Fuller 8-Ray Polaris North Star & `45°` Meteor Shower:** Radiant astronomical compass star framed by 3 diagonal shooting-star trails.
+- **Adaptive Light/Dark Color Policy:** Light surfaces and light browser tabs render `{colors.brand-mark-purple}` (`#552583`) + `{colors.brand-mark-amber}` (`#B87B00`) + `{colors.brand-mark-meteor}` (`#9A72C4`); transparent hero navbars, blog dark mode, and dark browser tabs automatically switch to `#C49BF2` + `#FDB927` + `#D4B6FA` (via `@media (prefers-color-scheme: dark)` in `favicon.svg?v=3` and reactive classes in `Logo.js`).
+- **Brand Kit & Large Emblem Archive:** Master SVGs (`jl-v6-meteor-{light,dark,mono}.svg`) and the detailed flat-vector large emblem **6B** (`jl-v6-badge-6b-kobe4.jpg`, 4-point sparkle meteor tips) live in `personal_website/assets/brand/`. Legacy geometric Branch 2 concepts remain archived in `personal_website/assets/brand-archive/`.
 
 ## Layout & Spacing
 
@@ -367,8 +382,11 @@ components:
 
 ### Dual-Site Component Mapping
 
-- **Navbar & Language Toggle:** `personal_website` `.site-nav` (`74px`) and `Notionnext-website` `Header.js` / `LangSwitcher.js` share the frosted `#FAF7F2` bar, `2px` `#FDB927` active underline, and `purple-50` → `purple-700` → `purple-800` → `purple-900` interactive states.
-- **Post, Dispatch & Paper Cards:** Share `{colors.surface}`, `1px` `{colors.line}` border, tinted resting/hover shadows, and purple hover border. Non-clickable category/kicker eyebrows stay neutral (`ink-soft`/`ink-muted`); clickable CTAs and card titles/actions carry `purple-700`/`purple-800`.
+- **Navbar, Brand Lockup & Language Toggle:** `personal_website` `.site-nav` (`74px`, `theme.css?v=5`) and `Notionnext-website` `Header.js` / `Logo.js` / `LangSwitcher.js` share the frosted `#FAF7F2` bar, `32×32px` `JL v6` icon + `Permanent Marker` / `Oswald` wordmark, `2px` `#FDB927` active underline, unified **`CN` / `EN`** globe toggle pill, and `purple-50` → `purple-700` → `purple-800` → `purple-900` interactive states.
+- **Horizontal Smooth-Scroll Shelves (Zero-Reload Pattern):** Both sites share the Google-Blog-inspired horizontal scroll bar control pattern — left-aligned circular `<` / `>` buttons (`40×40px`, disabled at bounds) paired with a `3px → 5–6px` hover/drag purple scrollbar synced at 60fps via `scrollLeft` (no snap-back, no page reload):
+  - `personal_website/about.html` Section 4 (`4. Interests & Passions`): 8 horizontal cards (`01 / 08`–`08 / 08`, including `Snowboarding` & `Bungee Jumping`).
+  - `Notionnext-website` homepage (`BlogPostListPage.js` `HorizontalPostShelf` fed by `allHomePosts` in `pages/index.js`): 2-row desktop (6 cards visible at once) / 1-row mobile horizontal scrolling archive across all published posts with live `tabular-nums` range readout (`01–06 / 76`).
+- **Structured Grids & Cards:** `about.html` Section 3 (`Technical Skills & Toolkit`) uses a balanced 2×2 `.skills-grid`. Post, Dispatch & Paper cards share `{colors.surface}`, `1px` `{colors.line}` border, tinted resting/hover shadows, and purple hover border; non-clickable eyebrows stay neutral (`ink-soft`/`ink-muted`).
 - **Footer:** Both sites anchor on `{colors.footer-bg}` (`#F5F2EB`) with `{colors.line}` divider and cross-site navigation (`Portfolio ↗` / `JeromeBlog`).
 
 ## Do's and Don'ts
@@ -385,4 +403,5 @@ components:
 - **Don't** use pure-black `rgba(0, 0, 0, ...)` drop shadows on warm paper cards or inputs.
 - **Don't** use `text-align: justify` on web abstracts or `font-weight: 800` / weak `300` on reading prose.
 - **Don't** rely on color alone for form errors or chart meaning—pair with explicit icons and labels.
-- **Don't** replace Blog `Hero.js`'s full-screen cover photo or redesign `favicon.svg` in this pass (reserved for a dedicated brand-symbol session).
+- **Don't** place pure `#FDB927` icon strokes/fills on light `#FAF7F2`/`#FFFFFF` surfaces (use `#B87B00` on light and reserve `#FDB927` for dark/transparent surfaces), and never add third-party trademarks (e.g., Nike Swoosh) onto the `JL v6` Kobe 4 sneaker silhouette.
+- **Don't** replace Blog `Hero.js`'s full-screen cover photo or break `HorizontalPostShelf`'s `disableAos` prop (off-screen horizontal cards would otherwise stay hidden at `opacity: 0`).
