@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Oswald:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="scrollcraft.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=6">
   
   <style>
     * {
@@ -1271,32 +1271,7 @@
         }
       }, { passive: true });
 
-      // 3. Search jump to subpages
-      const searchInput = document.getElementById('siteSearchInput');
-      if (searchInput) {
-        searchInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            const q = searchInput.value.trim().toLowerCase();
-            if (!q) return;
-
-            if (q.includes('about') || q.includes('bio') || q.includes('infj') || q.includes('hsp')) {
-              window.location.href = 'about.html';
-            } else if (q.includes('dac') || q.includes('lca') || q.includes('carbon') || q.includes('topic') || q.includes('research')) {
-              window.location.href = 'topics.html';
-            } else if (q.includes('blog') || q.includes('sneaker') || q.includes('rock') || q.includes('game') || q.includes('travel')) {
-              window.location.href = 'blog.html';
-            } else if (q.includes('connect') || q.includes('contact') || q.includes('email') || q.includes('linkedin')) {
-              window.location.href = 'contact.html';
-            } else if (q.includes('kobe') || q.includes('mamba') || q.includes('creed') || q.includes('lakers')) {
-              const el = document.getElementById('the-creed');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            } else {
-              window.location.href = 'topics.html';
-            }
-          }
-        });
-      }
-      // 4. Mobile Menu Drawer Toggle
+      // 3. Mobile Menu Drawer Toggle (Global search handled by site-search.js)
       const toggleBtn = document.getElementById('mobileMenuToggle');
       const drawer = document.getElementById('mobileNavDrawer');
       if (toggleBtn && drawer) {
@@ -1325,6 +1300,8 @@
       }
     });
   </script>
+  <script src="blog-sync.js?v=2"></script>
   <script src="site-i18n.js?v=2"></script>
+  <script src="site-search.js?v=1"></script>
 </body>
 </html>
