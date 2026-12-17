@@ -165,7 +165,7 @@
       else if (href === 'projects.html') setText(a, lang, '科研论文与项目');
       else if (href === 'topics.html' || href === 'topics.html?lang=zh') setText(a, lang, '9 大主题专栏 (Topics)');
       else if (href === 'contact.html') setText(a, lang, '联系与交流');
-      else if (href === 'https://jerome824.vercel.app/') setText(a, lang, 'Notion 独立博客');
+      else if (href === 'https://jerome824.vercel.app/' || href === 'https://blog.jeromelau.loc.cc/') setText(a, lang, 'Notion 独立博客');
       else if (href === 'blog.html') setText(a, lang, '精选随笔长文');
       else if (href === 'index.html#the-creed' || href === '#the-creed') setText(a, lang, '曼巴精神');
       else if (href.indexOf('github.com') !== -1) setText(a, lang, 'GitHub');
@@ -577,7 +577,25 @@
     }
   };
 
+  function rewriteLocCcBlogLinks() {
+    if (!window.location || !/\.loc\.cc$/i.test(window.location.hostname || '')) return;
+    var vercelOriginRe = /^https?:\/\/(?:jerome824|notionnext-website)\.vercel\.app/i;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var raw = a.getAttribute('href') || '';
+      if (vercelOriginRe.test(raw)) {
+        a.setAttribute('href', raw.replace(vercelOriginRe, 'https://blog.jeromelau.loc.cc'));
+      }
+    });
+    document.querySelectorAll('img[src]').forEach(function (img) {
+      var raw = img.getAttribute('src') || '';
+      if (vercelOriginRe.test(raw)) {
+        img.setAttribute('src', raw.replace(vercelOriginRe, 'https://blog.jeromelau.loc.cc'));
+      }
+    });
+  }
+
   function boot() {
+    rewriteLocCcBlogLinks();
     bindControls();
     currentLang = getInitialLang();
     if (currentLang === 'zh' || getPageName() !== 'topics.html') {

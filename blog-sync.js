@@ -1,6 +1,13 @@
 (function () {
-  var API_BASE = 'https://jerome824.vercel.app/api/posts';
-  var STORAGE_KEY = 'jerome_blog_posts_v1';
+  var IS_LOC_CC =
+    typeof window !== 'undefined' &&
+    window.location &&
+    /\.loc\.cc$/i.test(window.location.hostname || '');
+  var BLOG_ORIGIN = IS_LOC_CC
+    ? 'https://blog.jeromelau.loc.cc'
+    : 'https://jerome824.vercel.app';
+  var API_BASE = BLOG_ORIGIN + '/api/posts';
+  var STORAGE_KEY = IS_LOC_CC ? 'jerome_blog_posts_loc_v1' : 'jerome_blog_posts_v1';
   var FRESH_TTL_MS = 5 * 60 * 1000;
   var STALE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
   var REQUEST_TIMEOUT_MS = 6000;
@@ -25,12 +32,17 @@
     }
   }
 
+  function rewriteBlogOrigin(val) {
+    if (!IS_LOC_CC) return val;
+    return val.replace(/^https?:\/\/(?:jerome824|notionnext-website)\.vercel\.app/i, BLOG_ORIGIN);
+  }
+
   function safePostUrl(rawUrl) {
-    var val = String(rawUrl || '').trim();
+    var val = rewriteBlogOrigin(String(rawUrl || '').trim());
     if (/^https?:\/\//i.test(val) || val.charAt(0) === '/') {
       return val;
     }
-    return 'https://jerome824.vercel.app/';
+    return BLOG_ORIGIN + '/';
   }
 
   function normalizeLimit(raw) {
@@ -42,7 +54,7 @@
     if (!entry || !entry.payload || !Array.isArray(entry.payload.posts)) return null;
     return {
       updatedAt: entry.payload.updatedAt || '',
-      siteUrl: entry.payload.siteUrl || 'https://jerome824.vercel.app',
+      siteUrl: rewriteBlogOrigin(entry.payload.siteUrl || BLOG_ORIGIN),
       total: entry.payload.total || entry.payload.posts.length,
       posts: entry.payload.posts.slice(0, limit)
     };
